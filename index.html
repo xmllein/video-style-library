@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>视频工作库</title><meta name="description" content="做视频用的素材库：风格、动作、版式、年代画面效果，浏览器里直接套用并导出 MP4"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="ui.css">
+<script src="vendor/motion-prompt/runtime.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>视频工作库</h1>
+  <nav id="tabs" role="tablist"></nav>
+  <div class="tools">
+    <input id="q" type="search" placeholder="搜索" aria-label="搜索">
+    <button id="brief" class="btn">复制给 AI 的开场白</button>
+    <a class="btn" href="https://github.com/xmllein/video-style-library">GitHub</a>
+    <button id="pause" class="btn">暂停预览</button>
+  </div>
+</header>
+<main>
+  <p id="intro"></p>
+  <section id="filters"></section>
+  <p id="count" aria-live="polite"></p>
+  <section id="list"></section>
+</main>
+<aside id="tray" hidden></aside>
+<div id="toast" role="status"></div>
+<script type="module" src="ui.js"></script>
+</body>
+</html>

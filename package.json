@@ -1,0 +1,11 @@
+{
+  "name": "video-style-library",
+  "version": "0.1.0",
+  "private": true,
+  "description": "做视频用的素材库：风格、动作、版式、年代画面效果，浏览器里直接导出 MP4",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node tools/serve.mjs" },
+  "devDependencies": { "playwright-core": "^1.63.0" }
+}

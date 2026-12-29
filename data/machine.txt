@@ -1,0 +1,194 @@
+adaptive-threshold|自适应二值化|每一小块自己定黑白界线，光照不匀也能把字和线提干净。适合扫描件、手稿感。
+blob-detection|斑点检测|机器在画面里圈出一个个亮团和暗团。适合“AI 在看什么”的演示。
+canny-edge-detection|Canny 边缘|只剩一像素细的干净白线，断续而准确。适合科技片头和线稿起手。
+clahe-local-contrast|局部对比增强|暗处细节被一块块提亮，质感粗粝，像 HDR。适合废墟、机械、纪实。
+contour-extraction|等高轮廓|按亮度画一圈圈彩色轮廓线，像地形图。适合数据感背景。
+difference-of-gaussians|高斯差分线稿|两层模糊相减，得到像钢笔勾出来的黑线。适合漫画化人像。
+fast-corners|FAST 角点|绿色小方框钉住每个尖角，跟着画面跳。适合跟踪、扫描演示。
+frangi-ridge-filter|脊线增强|只留细长的纹路，像血管、叶脉、裂缝。适合医疗和微观题材。
+gabor-filter-bank|Gabor 滤波组|同一画面拆成四格，每格只留一个方向的纹理。适合讲视觉原理。
+gaussian-pyramid|高斯金字塔|同一张图一级级缩小变糊，排成一串。适合讲“由粗到细”。
+harris-corner-detection|Harris 角点|灰底上，拐角处亮起红点。适合识别、定位类演示。
+histogram-equalization|直方图均衡|灰蒙蒙的画面一下拉开层次，反差偏硬。适合前后对比。
+hog-gradients|HOG 梯度图|画面变成一格格小短线，短线的方向就是轮廓的方向。适合讲“机器怎么认人”。
+hough-circle-transform|霍夫圆检测|在画面里找出所有圆，套上圆环和圆心。适合硬币、车轮、表盘。
+hough-line-transform|霍夫直线检测|找出贯穿画面的直线并延长到边框外。适合建筑、道路。
+kirsch-compass-edges|罗盘边缘|八个方向的边各给一种颜色，黑底上像霓虹轮廓。适合片头和音乐段落。
+laplacian-edge|拉普拉斯边缘|灰底上浮出细密的双线，像浅浮雕草图。适合技术质感。
+laplacian-of-gaussian|高斯拉普拉斯|先柔化再取边，灰底上轮廓更粗更稳。适合抽象背景。
+local-binary-pattern|局部二值纹理|皮肤、墙面、布料都变成细密的灰色颗粒纹。适合材质分析感。
+mser-regions|稳定区域|亮度相近的片区各涂一种颜色，盖在原图上。适合识别演示。
+orb-keypoints|ORB 特征点|彩色小圆带一根指针，标出位置和朝向。适合 AR、跟踪话题。
+otsu-binarization|大津二值化|自动选一条界线，画面只剩黑和白。适合剪影、印章、海报。
+prewitt-edge|Prewitt 边缘|比 Sobel 更平均的灰白轮廓。适合粉笔画感。
+roberts-cross|Roberts 交叉边缘|最早的斜向取边，线细、噪点多。适合粗糙的早期机器视觉。
+scharr-filter|Scharr 边缘|斜线更圆顺，轮廓更亮更完整。适合发光线稿。
+shitomasi-corners|Shi–Tomasi 角点|挑出最好跟踪的点，打上黄色十字。适合运动跟踪演示。
+sift-scale-space|SIFT 尺度特征|大小不一的圆圈套住特征，大圈管大结构。适合图像匹配话题。
+sobel-magnitude|Sobel 边缘|黑底白边，边越锐越亮。最通用的“机器视角”。
+sobel-x|Sobel 横向|只看左右变化，竖线浮在灰底上。适合和纵向版对照。
+sobel-y|Sobel 纵向|只看上下变化，横线浮在灰底上。适合和横向版对照。
+structure-tensor-orientation|纹理方向图|颜色代表纹理走向，发丝和布纹像彩虹流动。适合抽象背景。
+template-matching-heatmap|模板匹配热图|越像目标的地方越亮。适合“找同款”的演示。
+active-contour-snake|主动轮廓|一条发光的线慢慢收紧，贴住主体。适合抠像过程演示。
+alpha-matte|透明通道|主体纯白、背景纯黑、发丝半灰。适合合成幕后。
+binary-object-mask|主体遮罩|只剩一个白色剪影。适合转场遮罩和悬念开场。
+bounding-box-detection|目标框|每个物体套上框和置信度。适合 AI 识别段落。
+chan-vese-level-set|水平集分割|两种平均色把画面分成内外两片。适合医疗影像感。
+connected-components|连通域|连在一起的片区各染一色。适合计数、分拣话题。
+convex-hull-mask|凸包遮罩|用一圈绷紧的折线包住主体。适合几何感标注。
+distance-transform|距离变换|离边越远越亮，剪影里像鼓起来。适合发光字和描边底稿。
+flood-fill|漫水填充|颜色从一点往外灌，遇到边停下。适合上色过程。
+grabcut-mask|框选抠图|画个框，主体留下，背景自动去掉。适合教程演示。
+graph-segmentation|图分割|画面裂成大小不一的色块，边界贴着物体走。适合拼贴感。
+instance-segmentation|实例分割|同类物体也各涂一色，带轮廓。适合讲“分清每一个”。
+lineart-control|线稿控制图|黑底白线的干净线稿，拿来约束 AI 出图。适合线稿变成片。
+m-lsd|结构直线|只留笔直的线段，房间和街景变成骨架。适合建筑、室内。
+mean-shift-segmentation|均值漂移|颜色合并成大片平涂，像剪纸。适合插画化。
+monocular-depth-map|单目深度图|近处亮、远处暗，只剩前后关系。适合景深和 2.5D 幕后。
+normal-map|法线贴图|紫蓝底上用红绿表示朝向，像游戏贴图。适合三维幕后。
+openpose|姿态骨架|人变成彩色关节和连线。适合舞蹈、运动、动作迁移。
+point-cloud-proxy|点云|画面散成一粒粒悬浮的点，跟着深浅起伏。适合扫描、记忆、消散。
+quickshift-superpixels|快速漂移超像素|色块大小随内容变，细节处碎、平坦处整。适合油画底稿。
+random-walker-segmentation|随机游走分割|点几个种子，边界自己长出来。适合过程演示。
+saliency-map|注意力热图|人眼先看哪里，哪里就亮。适合讲构图和封面。
+scribble-control|涂鸦控制图|几笔粗线的涂鸦，交给 AI 补成画。适合“随手画变大片”。
+segmentation-boundaries|分割边界线|原图上描一圈黄线，标出每块的边。适合标注感。
+semantic-segmentation-map|语义分割图|天、墙、人、地各是一种纯色。适合自动驾驶和 AI 出图幕后。
+signed-distance-field|有向距离场|一圈圈等距的波纹从轮廓往外扩。适合科技背景和标题底纹。
+skeletonization|骨架化|粗形状瘦成一根中线。适合书法、路网。
+slic-superpixels|SLIC 超像素|画面切成大小均匀的小色块。适合马赛克与像素之间的风格。
+soft-edge|柔边图|轮廓发虚发亮，像呼吸的光。适合柔和的线稿控制。
+trimap|三分图|白是主体、黑是背景、灰是拿不准。适合抠像幕后。
+watershed-regions|分水岭|像水流汇到各自的谷里，画面分成一片片流域。适合有机感分割。
+wireframe-overlay|线框覆盖|一张随明暗起伏的网格盖在画面上。适合三维、科技、扫描。
+channel-mixer|通道混合|红绿蓝互相掺，得到不真实的整体偏色。适合梦境、怀旧。
+color-inversion|反相|明暗和颜色全部翻过来。适合惊吓、闪回、节拍点。
+color-negative|彩色负片|橙色片基上的反色影像，像拿底片对着光看。适合回忆、冲印。
+color-blindness-simulation|色弱模拟|一半原色，一半是色弱者看到的样子。适合无障碍设计话题。
+cyanotype-simulation|数码蓝晒|算出来的普鲁士蓝，比手工蓝晒更干净。适合图纸、植物。
+decorrelation-stretch|去相关拉伸|微小色差被推到极端，岩壁上能显出旧画。适合考古、发现。
+duotone-mapping|双色调|暗部一色、亮部一色，立刻像音乐海报。适合封面和片头。
+gamma-curve|伽马曲线|同一画面三种明暗曲线并排。适合调色教学。
+hsv-channel-split|HSV 分解|色相、饱和、明度各一格。适合讲颜色原理。
+hue-rotation|色相旋转|整个画面的颜色绕着色环走一圈。适合迷幻、音乐。
+indexed-color-palette|索引色|只准用十六种颜色，过渡变成色带。适合复古电脑。
+k-means-color-quantization|聚类减色|颜色归并成几种主色，像丝网版。适合提取配色。
+lab-opponent-channels|Lab 对立色|红绿一格、黄蓝一格，看清冷暖分布。适合调色教学。
+levels-stretch|色阶拉伸|把最暗推到黑、最亮推到白，画面立刻通透。适合前后对比。
+luminance|亮度灰度|按人眼感受转黑白，不偏色也不发灰。适合一切黑白底。
+multispectral-composite|多光谱合成|植被变红、水变黑，像卫星片。适合地理、环境。
+reinhard-color-transfer|色彩迁移|把另一张图的色调搬过来。适合统一几段素材的颜色。
+rgb-channel-isolation|三原色拆分|红绿蓝三张各站一格。适合讲屏幕和印刷。
+saturation-boost|饱和度增强|颜色推满，糖果一样扎眼。适合美食、旅行。
+sepia-matrix|棕褐矩阵|一条公式做出的老照片棕。适合快速怀旧。
+solarization-filter|数码中途曝光|亮部翻回去，出现金属般的边线。适合时装、实验。
+white-balance-shift|白平衡偏移|从冷蓝滑到暖黄，时间感跟着变。适合昼夜、情绪转变。
+1-bit-threshold|1 位阈值|一刀切成纯黑纯白，没有中间层次。适合硬朗海报。
+ansi-16-color-terminal|ANSI 终端画|十六色方块字拼出的画面，像老论坛的登录屏。适合黑客、怀旧。
+ascii-art-render|字符渲染|用带颜色的字符堆出明暗。适合编程、开源话题。
+atkinson-dither|Atkinson 抖动|早期苹果电脑的点阵味，高光发白、点子疏朗。适合复古科技。
+bayer-ordered-dither|Bayer 有序抖动|规则的十字网点铺出灰阶。适合掌机和像素风。
+blue-noise-dither|蓝噪声抖动|点子均匀又看不出规律，最耐看的抖动。适合细腻的单色插画。
+brick-mosaic|积木拼图|画面变成一块块带凸点的积木。适合童趣和反差。
+charcoal-contour|炭笔轮廓|粗黑的炭条边，纸面带粉。适合情绪人像。
+circle-packing-mosaic|圆片拼贴|大小不同的圆片挤满画面。适合活泼的几何风。
+cross-stitch-pattern|十字绣|一格一个叉，布纹透出来。适合手工、节日。
+crosshatching|交叉排线|暗处多叠几层斜线，像钢笔插图。适合书籍感。
+delaunay-triangle-mosaic|三角剖分|画面碎成低多边形三角块。适合科技和游戏感。
+emboss-2|浮雕|整张画压成灰色石板上的凸纹。适合章节底图。
+floydsteinberg-dither|误差扩散抖动|细密的虫纹状黑白点，灰阶最准。适合老杂志、传真。
+halftone-dot-screen|彩色网点|四色网点叠出颜色，近看全是圆点。适合波普、漫画。
+hexagonal-pixels|六边形像素|蜂窝格子代替方像素。适合科幻界面。
+mezzotint|美柔汀|从黑里刮出亮部，颗粒细密厚重。适合静物、夜景。
+pixelation-2|最近邻像素化|直接放大成硬边方块。适合打码、复古游戏。
+pencil-sketch|铅笔素描|白纸上细灰线加淡淡排线。适合手稿变实景。
+risograph-register-error|孔版套印错位|两三种油墨没对齐，边上露出彩边。适合独立出版感。
+simplex-noise|单纯形噪声|云一样的柔和噪声慢慢流动。适合雾、水、抽象底。
+spiral-halftone|螺旋网线|一根越转越粗细变化的螺旋线画出整张脸。适合人像海报。
+stipple-pointillism|点刻|全靠墨点的疏密表现明暗。适合科学插图。
+truchet-tiles|特鲁谢拼砖|弧线小砖随机拼接，暗处线粗、亮处线细。适合图案背景。
+voronoi-mosaic|沃罗诺伊镶嵌|像彩色玻璃一样的不规则多边形。适合教堂、碎裂。
+watercolor-wash|水彩晕染|颜色成片化开，边上积一圈深色。适合绘本和旅行。
+woodcut-print|木刻版画|粗刀痕顺着明暗走，只有黑白。适合民俗、鲁迅时代。
+worley-cellular-noise|细胞噪声|像细胞、鹅卵石一样的格子慢慢蠕动。适合微观、岩浆。
+aliasing-jaggies|锯齿|斜线全是台阶，像没开抗锯齿的老游戏。适合低分辨率怀旧。
+bayer-cfa-mosaic|传感器马赛克|放大看到红绿蓝小格，就是相机刚拍下的样子。适合讲相机原理。
+bit-plane-slicing|位平面切片|按二进制位拆成几张黑白图，越往后越像雪花。适合讲数据。
+block-glitch|区块故障|成块的画面错位、串色。适合黑客、系统崩溃。
+chroma-subsampling|色度抽样|亮度清楚、颜色糊成大块。适合讲压缩。
+chromatic-aberration|色差|越靠边红蓝越分家。适合紧张感和镜头味。
+color-channel-noise|彩色噪点|暗处爬满红绿蓝噪点，像高感夜拍。适合夜戏、偷拍。
+hot-pixel-noise|热噪点|固定位置的几颗亮点一直不灭。适合长曝光、监控。
+jpeg-compression-artifacts|JPEG 压缩痕|8×8 的方块和边上的蚊噪。适合网图、转发多次的梗。
+lcd-subpixel-view|液晶子像素|凑近屏幕看到的红绿蓝竖条。适合屏幕特写。
+ntsc|NTSC 串色|颜色往右拖、边上有彩虹爬行。适合八九十年代电视。
+palette-glitch|调色板错乱|颜色表被打乱，画面还在、颜色全错。适合游戏崩溃。
+rgb-channel-split|三色分离|红、绿、蓝三个影子错开抖动。适合节拍、故障。
+rolling-shutter-wobble|果冻效应|画面像果冻一样左右扭。适合车载、震动。
+scanline-displacement|扫描线位移|一行行各自左右错开。适合信号干扰。
+screen-tearing|画面撕裂|上下两半不是同一瞬间，中间一道裂口。适合游戏、卡顿。
+tv-static-snow|电视雪花|没有信号时的黑白雪花盖过画面。适合换台、断联。
+vhs-tracking-noise|录像带跟踪噪声|底部一条扭曲带着白噪往上爬。适合家庭录像、恐怖片。
+anamorphic-projection|变形投影|画面被拉成斜长一片，换个角度才正。适合街头立体画话题。
+barrel-lens-warp|桶形畸变|中间鼓、四边弯，像监控或运动相机。适合第一视角。
+bloom|泛光|亮处溢出一层柔光。适合梦幻、霓虹。
+crystal-ball-refraction|水晶球折射|球里是倒过来的小世界。适合占卜、旅行、转场。
+diffraction-spikes|衍射星芒|亮点长出十字光刺，像太空望远镜。适合夜景、宇宙。
+displacement-map|置换贴图|画面顺着另一张纹理起伏。适合布料、水面标题。
+droste-recursion|画中画递归|画面里套着自己，一层层往里缩。适合循环、套娃话题。
+fisheye-distortion|鱼眼|圆形画面，四周极度弯曲。适合滑板、门镜。
+frosted-glass|磨砂玻璃|隔着毛玻璃看，只剩色块和影子。适合遮挡、浴室、隐私。
+kaleidoscope-mirror|镜面万花筒|几面镜子对折出对称花纹。适合转场和音乐。
+linear-motion-blur|线性动态模糊|整个画面朝一个方向拖。适合速度、甩镜。
+liquify-brush|液化|像手指推颜料，局部鼓起或收缩。适合变形、搞笑。
+metaballs|融球|几个液滴靠近就粘成一团，里面映着画面。适合液态标题。
+mirror-tiling|镜像平铺|画面和自己的镜像拼成壁纸。适合图案背景。
+mobius-transformation|莫比乌斯变换|直线全变成圆弧，空间绕着两点流动。适合数学、迷幻。
+newtons-rings|牛顿环|一圈圈彩色干涉环，像玻璃压着胶片。适合光学、复古扫描。
+optical-caustics|焦散|水底晃动的亮网纹盖在画面上。适合泳池、海底、玻璃杯。
+perspective-warp|透视变形|画面躺成一块往远处退的面。适合片头字幕和地面。
+pincushion-distortion|枕形畸变|四边往里凹，中间被捏紧。适合望远、紧张。
+projection-mapping|投影映射|画面投在转角的两面墙上。适合展览、舞台。
+radial-zoom-blur|径向缩放模糊|从中心往外炸开的速度线。适合冲击、穿越。
+swirl|漩涡|中心拧成一个漩涡。适合晕眩、回忆入口。
+thin-film-iridescence|薄膜虹彩|像肥皂泡和油膜的流动彩光。适合美妆、未来感。
+thin-plate-spline-warp|薄板样条变形|拉几个点，整张画像橡皮膜一样跟着变。适合表情变形。
+tilt-shift-miniature-look|移轴微缩|上下虚、中间清，街景像玩具模型。适合城市俯拍。
+wave-displacement|波浪位移|整张画像水面一样起伏。适合梦境、热浪。
+anisotropic-diffusion|各向异性扩散|平面磨光，边线保留。适合干净的插画底。
+bilateral-filter|双边滤波|磨皮不糊边。适合人像、卡通化第一步。
+box-blur|方框模糊|带点方形味道的快速模糊。适合背景虚化。
+classical-image-inpainting|传统修补|划痕和水印被周围颜色补上。适合老照片修复。
+dark-channel-dehaze|暗通道去雾|灰雾散开，远处颜色回来。适合风光前后对比。
+fourier-high-pass-filter|高通滤波|只留细节，灰底上像浅浮雕。适合锐化原理。
+fourier-low-pass-filter|低通滤波|只留大块明暗，细节全没了。适合讲“远看近看”。
+fourier-magnitude-spectrum|频谱图|画面变成中心发亮的星芒图案。适合数学、信号。
+frame-differencing|帧差|只有动的地方亮起来。适合监控、舞蹈。
+gaussian-blur|高斯模糊|最自然的均匀虚化。适合标题背景。
+kuwahara-filter|Kuwahara 油画化|细节变成一刷一刷的平涂，边还清楚。适合实拍变油画。
+median-filter|中值滤波|椒盐噪点消失，画面略带蜡感。适合去噪对比。
+morphological-closing|形态学闭运算|小黑洞被填平，暗线消失。适合笔画修补。
+morphological-gradient|形态学梯度|膨胀减腐蚀，得到粗而匀的轮廓。适合描边字。
+morphological-opening|形态学开运算|小亮点被抹掉，亮部变成块。适合去星点。
+multi-scale-retinex|多尺度 Retinex|逆光里的暗部和亮部同时看清。适合夜景、逆光。
+non-local-means-denoise|非局部均值去噪|拿相似的小块互相平均，噪点没了纹理还在。适合夜拍修复。
+optical-flow-vector-field|光流箭头|满屏小箭头指着每个点往哪动。适合讲运动。
+rolling-ball-background|滚球去背景|不匀的底光被扣掉，只剩主体。适合显微、扫描件。
+seam-carving|接缝裁剪|画面变窄，主体却不变形。适合横改竖话题。
+temporal-echo|时间残影|动作拖出一串前几帧的影子。适合舞蹈、梦境。
+total-variation-denoising|全变分去噪|平面更平、边更硬，像矢量画。适合卡通底稿。
+unsharp-mask|反锐化掩模|边缘两侧加深加亮，看着更清楚。适合前后对比。
+wiener-deblurring|维纳去模糊|糊的画面被找回细节，边上带一圈波纹。适合修复、刑侦。
+canvas-extension-schematic|画面外扩|原图居中，四周由 AI 补出来。适合横竖互转。
+controlnet-conditioning|ControlNet 条件|左边是线稿或姿态，右边是照着它生成的图。适合讲可控出图。
+forward-diffusion-noising|前向加噪|画面一步步被噪点吞没。倒着放就是 AI 出图。
+frame-interpolation|补帧|两帧之间算出新帧，动作变顺。适合慢放、老片修复。
+image-prompt-adapter|图像提示|拿一张图当提示词，借走它的气质。适合统一风格。
+image-to-image-diffusion|图生图|草图或照片先加噪，再重画成另一种样子。适合风格转换。
+latent-space-interpolation|潜空间插值|一张图平滑地长成另一张。适合变形转场。
+lora-style-adapter|LoRA 风格|小模型教会 AI 一种固定画风。适合栏目统一视觉。
+masked-generation|遮罩生成|画面先是空格子，一块块补全。适合 AI 出图过程。
+patch-tokenization-grid|切块成词元|画面切成一格格小方块排开。适合讲 AI 怎么读图。
+seamless-tiling|无缝平铺|左右上下都能接上的图案。适合壁纸、布料。
+super-resolution|超分辨率|一条线扫过，马赛克变清晰。适合修复前后对比。

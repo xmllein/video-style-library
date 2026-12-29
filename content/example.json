@@ -1,0 +1,12 @@
+{
+  "title": "示范片",
+  "ratio": "16:9",
+  "skin": "aurora",
+  "seal": "样",
+  "scenes": [
+    { "move": "title-rise", "dur": 2.6, "data": { "title": "先定风格再动手", "sub": "少返工的第一步" } },
+    { "move": "talk-screen", "dur": 6, "captions": ["先写一句话", "等它把画面画出来", "挑一张最顺眼的"], "data": { "items": ["写一句话", "等十秒", "挑一张"] } },
+    { "move": "stairs", "dur": 4, "trans": "color-blocks", "caption": "分四步，一步别跳", "data": { "items": ["想清楚", "拍出来", "剪利落", "发出去"] } },
+    { "move": "strike-rewrite", "dur": 3.2, "trans": "zoom-through", "data": { "a": "一条一条做", "b": "一次做成库" } }
+  ]
+}

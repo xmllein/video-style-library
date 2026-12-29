@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><canvas id="g" width="640" height="360"></canvas><canvas id="o"></canvas><script type="module">
+// 年代样片：frames() 预载素材帧，sheet() 拼联系表，shot() 出单帧
+import { Era, LOOKS, lookList } from "../engine/eras.js"; const g = document.getElementById("g"), era = new Era(g), F = [], FPS = 24; window.lookList = lookList;
+window.ready = (async () => { const v = document.createElement("video"); v.muted = true; v.src = "../content/demo/street.mp4"; await new Promise((r) => (v.onloadeddata = r)); const n = Math.floor(v.duration * FPS); for (let i = 0; i < n; i++) { await new Promise((r) => { v.onseeked = r; v.currentTime = (i + .5) / FPS; }); F.push(await createImageBitmap(v)); } return n; })();
+const at = (s, t) => F[Math.max(0, Math.min(F.length - 1, Math.round(Era.time(s, t) * FPS)))];
+window.check = (l = lookList) => { const bad = []; for (const s of l) try { era.get(s); } catch (e) { bad.push(s + "|" + e.message.slice(0, 260)); } return bad; };
+window.shot = async (s, t, q = .92) => { era.draw(s, at(s, t), t); return g.toDataURL("image/jpeg", q); };
+window.sheet = async (list, times = [.8, 2.4], cols = 8, tw = 240) => { const th = tw * 9 / 16, o = document.getElementById("o"), n = list.length * times.length; o.width = cols * (tw + 4); o.height = Math.ceil(n / cols) * (th + 18); const c = o.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, o.width, o.height); c.font = "12px sans-serif"; let i = 0; for (const s of list) for (const t of times) { const x = (i % cols) * (tw + 4), y = Math.floor(i / cols) * (th + 18); era.draw(s, at(s, t), t); c.drawImage(g, x, y + 15, tw, th); c.fillStyle = "#000"; c.fillText(s + " " + t, x + 2, y + 11); i++; } return o.toDataURL("image/jpeg", .88); };
+</script>

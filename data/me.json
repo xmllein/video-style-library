@@ -1,0 +1,18 @@
+{
+  "on": false,
+  "colors": {
+    "on": false,
+    "bg": "#0B0B0D",
+    "ink": "#F5EFE2",
+    "accent": "#FFB020",
+    "accent2": "#2FB8A6"
+  },
+  "brand": "",
+  "bar": true,
+  "timer": false,
+  "mascot": "",
+  "mascotAt": "右下",
+  "mascotSize": 150,
+  "sat": 1,
+  "bright": 1
+}

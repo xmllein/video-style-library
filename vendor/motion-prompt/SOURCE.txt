@@ -1,0 +1,1 @@
+来源 https://github.com/showheyohtaki/motion-prompt ，提交 258f5f35016d1e2104aac9201f24df7a521cbe52，MIT。本目录文件未改动；中文用途在 ../../data/moves-use.txt

@@ -1,0 +1,19 @@
+{
+  "title": "三层方法示范",
+  "ratio": "16:9",
+  "skin": "hud",
+  "scenes": [
+    { "move": "title-rise", "dur": 2.8, "part": "开头", "layout": "talk", "captions": ["片子好不好看，看你攒了多少素材"] },
+    { "move": "wire-build", "dur": 4, "part": "开头", "data": { "to": 40, "title": "工具搭好架子", "sub": "剩下的靠自己的眼光" } },
+    { "move": "chapter-card", "dur": 2.6, "part": "审美", "data": { "tag": "PART 01", "title": "先攒审美", "sub": "看得多，才分得出好坏" } },
+    { "move": "tile-wall", "dur": 3.6, "part": "审美", "layout": "person-left", "captions": ["刷到好看的就收进库"], "data": { "title": "刷到就收", "sub": "先攒，再挑" } },
+    { "move": "number-burst", "dur": 3.8, "part": "审美", "data": { "to": 527, "unit": "种画面效果", "words": ["胶片", "录像带", "水彩", "网点", "霓虹", "像素", "拼贴", "热成像"] } },
+    { "move": "chapter-card", "dur": 2.6, "part": "专业认知", "data": { "tag": "PART 02", "title": "知道叫什么", "sub": "说得准，AI 才做得准" } },
+    { "move": "copy-fly", "dur": 4.2, "part": "专业认知", "layout": "head-bar", "head": "一键复制，直接喂给 AI" },
+    { "move": "chapter-card", "dur": 2.6, "part": "自己的风格", "data": { "tag": "PART 03", "title": "长出自己的", "sub": "从模仿开始" } },
+    { "move": "peel-skin", "dur": 4, "part": "自己的风格", "layout": "title-board", "head": "第一步：动作白模化" },
+    { "move": "pair-mix", "dur": 4.6, "part": "自己的风格", "layout": "title-board", "head": "第二步：两两混搭", "trans": "none" },
+    { "move": "slider-tune", "dur": 4, "part": "自己的风格", "layout": "title-board", "head": "第三步：盖上自己的指纹", "trans": "none" },
+    { "move": "outro-recap", "dur": 3.6, "part": "自己的风格" }
+  ]
+}

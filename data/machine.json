@@ -1,0 +1,1748 @@
+[
+{
+"no": 334,
+"slug": "adaptive-threshold",
+"zh": "自适应二值化",
+"en": "Adaptive Thresholding",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "每一小块自己定黑白界线，光照不匀也能把字和线提干净。适合扫描件、手稿感。"
+},
+{
+"no": 335,
+"slug": "blob-detection",
+"zh": "斑点检测",
+"en": "Blob Detection",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "机器在画面里圈出一个个亮团和暗团。适合“AI 在看什么”的演示。"
+},
+{
+"no": 336,
+"slug": "canny-edge-detection",
+"zh": "Canny 边缘",
+"en": "Canny Edge Detection",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "只剩一像素细的干净白线，断续而准确。适合科技片头和线稿起手。"
+},
+{
+"no": 337,
+"slug": "clahe-local-contrast",
+"zh": "局部对比增强",
+"en": "CLAHE Local Contrast",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "暗处细节被一块块提亮，质感粗粝，像 HDR。适合废墟、机械、纪实。"
+},
+{
+"no": 338,
+"slug": "contour-extraction",
+"zh": "等高轮廓",
+"en": "Contour Extraction",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "按亮度画一圈圈彩色轮廓线，像地形图。适合数据感背景。"
+},
+{
+"no": 339,
+"slug": "difference-of-gaussians",
+"zh": "高斯差分线稿",
+"en": "Difference of Gaussians",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "两层模糊相减，得到像钢笔勾出来的黑线。适合漫画化人像。"
+},
+{
+"no": 340,
+"slug": "fast-corners",
+"zh": "FAST 角点",
+"en": "FAST Corners",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "绿色小方框钉住每个尖角，跟着画面跳。适合跟踪、扫描演示。"
+},
+{
+"no": 341,
+"slug": "frangi-ridge-filter",
+"zh": "脊线增强",
+"en": "Frangi Ridge Filter",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "只留细长的纹路，像血管、叶脉、裂缝。适合医疗和微观题材。"
+},
+{
+"no": 342,
+"slug": "gabor-filter-bank",
+"zh": "Gabor 滤波组",
+"en": "Gabor Filter Bank",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "同一画面拆成四格，每格只留一个方向的纹理。适合讲视觉原理。"
+},
+{
+"no": 343,
+"slug": "gaussian-pyramid",
+"zh": "高斯金字塔",
+"en": "Gaussian Pyramid",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "同一张图一级级缩小变糊，排成一串。适合讲“由粗到细”。"
+},
+{
+"no": 344,
+"slug": "harris-corner-detection",
+"zh": "Harris 角点",
+"en": "Harris Corner Detection",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "灰底上，拐角处亮起红点。适合识别、定位类演示。"
+},
+{
+"no": 345,
+"slug": "histogram-equalization",
+"zh": "直方图均衡",
+"en": "Histogram Equalization",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "灰蒙蒙的画面一下拉开层次，反差偏硬。适合前后对比。"
+},
+{
+"no": 346,
+"slug": "hog-gradients",
+"zh": "HOG 梯度图",
+"en": "HOG Gradients",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "画面变成一格格小短线，短线的方向就是轮廓的方向。适合讲“机器怎么认人”。"
+},
+{
+"no": 347,
+"slug": "hough-circle-transform",
+"zh": "霍夫圆检测",
+"en": "Hough Circle Transform",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "在画面里找出所有圆，套上圆环和圆心。适合硬币、车轮、表盘。"
+},
+{
+"no": 348,
+"slug": "hough-line-transform",
+"zh": "霍夫直线检测",
+"en": "Hough Line Transform",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "找出贯穿画面的直线并延长到边框外。适合建筑、道路。"
+},
+{
+"no": 349,
+"slug": "kirsch-compass-edges",
+"zh": "罗盘边缘",
+"en": "Kirsch Compass Edges",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "八个方向的边各给一种颜色，黑底上像霓虹轮廓。适合片头和音乐段落。"
+},
+{
+"no": 350,
+"slug": "laplacian-edge",
+"zh": "拉普拉斯边缘",
+"en": "Laplacian Edges",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "灰底上浮出细密的双线，像浅浮雕草图。适合技术质感。"
+},
+{
+"no": 351,
+"slug": "laplacian-of-gaussian",
+"zh": "高斯拉普拉斯",
+"en": "Laplacian of Gaussian",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "先柔化再取边，灰底上轮廓更粗更稳。适合抽象背景。"
+},
+{
+"no": 352,
+"slug": "local-binary-pattern",
+"zh": "局部二值纹理",
+"en": "Local Binary Pattern",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "皮肤、墙面、布料都变成细密的灰色颗粒纹。适合材质分析感。"
+},
+{
+"no": 353,
+"slug": "mser-regions",
+"zh": "稳定区域",
+"en": "MSER Regions",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "亮度相近的片区各涂一种颜色，盖在原图上。适合识别演示。"
+},
+{
+"no": 354,
+"slug": "orb-keypoints",
+"zh": "ORB 特征点",
+"en": "ORB Keypoints",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "彩色小圆带一根指针，标出位置和朝向。适合 AR、跟踪话题。"
+},
+{
+"no": 355,
+"slug": "otsu-binarization",
+"zh": "大津二值化",
+"en": "Otsu Binarization",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "自动选一条界线，画面只剩黑和白。适合剪影、印章、海报。"
+},
+{
+"no": 356,
+"slug": "prewitt-edge",
+"zh": "Prewitt 边缘",
+"en": "Prewitt Edges",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "比 Sobel 更平均的灰白轮廓。适合粉笔画感。"
+},
+{
+"no": 357,
+"slug": "roberts-cross",
+"zh": "Roberts 交叉边缘",
+"en": "Roberts Cross",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "最早的斜向取边，线细、噪点多。适合粗糙的早期机器视觉。"
+},
+{
+"no": 358,
+"slug": "scharr-filter",
+"zh": "Scharr 边缘",
+"en": "Scharr Filter",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "斜线更圆顺，轮廓更亮更完整。适合发光线稿。"
+},
+{
+"no": 359,
+"slug": "shitomasi-corners",
+"zh": "Shi–Tomasi 角点",
+"en": "Shi–Tomasi Corners",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "挑出最好跟踪的点，打上黄色十字。适合运动跟踪演示。"
+},
+{
+"no": 360,
+"slug": "sift-scale-space",
+"zh": "SIFT 尺度特征",
+"en": "SIFT Scale Space",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "大小不一的圆圈套住特征，大圈管大结构。适合图像匹配话题。"
+},
+{
+"no": 361,
+"slug": "sobel-magnitude",
+"zh": "Sobel 边缘",
+"en": "Sobel Magnitude",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "黑底白边，边越锐越亮。最通用的“机器视角”。"
+},
+{
+"no": 362,
+"slug": "sobel-x",
+"zh": "Sobel 横向",
+"en": "Sobel X",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "只看左右变化，竖线浮在灰底上。适合和纵向版对照。"
+},
+{
+"no": 363,
+"slug": "sobel-y",
+"zh": "Sobel 纵向",
+"en": "Sobel Y",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "只看上下变化，横线浮在灰底上。适合和横向版对照。"
+},
+{
+"no": 364,
+"slug": "structure-tensor-orientation",
+"zh": "纹理方向图",
+"en": "Structure Tensor Orientation",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "颜色代表纹理走向，发丝和布纹像彩虹流动。适合抽象背景。"
+},
+{
+"no": 365,
+"slug": "template-matching-heatmap",
+"zh": "模板匹配热图",
+"en": "Template Matching Heatmap",
+"kind": "machine",
+"decade": "边缘与特征",
+"text": "越像目标的地方越亮。适合“找同款”的演示。"
+},
+{
+"no": 366,
+"slug": "active-contour-snake",
+"zh": "主动轮廓",
+"en": "Active Contour Snake",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "一条发光的线慢慢收紧，贴住主体。适合抠像过程演示。"
+},
+{
+"no": 367,
+"slug": "alpha-matte",
+"zh": "透明通道",
+"en": "Alpha Matte",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "主体纯白、背景纯黑、发丝半灰。适合合成幕后。"
+},
+{
+"no": 368,
+"slug": "binary-object-mask",
+"zh": "主体遮罩",
+"en": "Binary Object Mask",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "只剩一个白色剪影。适合转场遮罩和悬念开场。"
+},
+{
+"no": 369,
+"slug": "bounding-box-detection",
+"zh": "目标框",
+"en": "Bounding Box Detection",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "每个物体套上框和置信度。适合 AI 识别段落。"
+},
+{
+"no": 370,
+"slug": "chan-vese-level-set",
+"zh": "水平集分割",
+"en": "Chan–Vese Level Set",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "两种平均色把画面分成内外两片。适合医疗影像感。"
+},
+{
+"no": 371,
+"slug": "connected-components",
+"zh": "连通域",
+"en": "Connected Components",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "连在一起的片区各染一色。适合计数、分拣话题。"
+},
+{
+"no": 372,
+"slug": "convex-hull-mask",
+"zh": "凸包遮罩",
+"en": "Convex Hull Mask",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "用一圈绷紧的折线包住主体。适合几何感标注。"
+},
+{
+"no": 373,
+"slug": "distance-transform",
+"zh": "距离变换",
+"en": "Distance Transform",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "离边越远越亮，剪影里像鼓起来。适合发光字和描边底稿。"
+},
+{
+"no": 374,
+"slug": "flood-fill",
+"zh": "漫水填充",
+"en": "Flood Fill",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "颜色从一点往外灌，遇到边停下。适合上色过程。"
+},
+{
+"no": 375,
+"slug": "grabcut-mask",
+"zh": "框选抠图",
+"en": "GrabCut Mask",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "画个框，主体留下，背景自动去掉。适合教程演示。"
+},
+{
+"no": 376,
+"slug": "graph-segmentation",
+"zh": "图分割",
+"en": "Graph Segmentation",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "画面裂成大小不一的色块，边界贴着物体走。适合拼贴感。"
+},
+{
+"no": 377,
+"slug": "instance-segmentation",
+"zh": "实例分割",
+"en": "Instance Segmentation",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "同类物体也各涂一色，带轮廓。适合讲“分清每一个”。"
+},
+{
+"no": 378,
+"slug": "lineart-control",
+"zh": "线稿控制图",
+"en": "Line Art Control",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "黑底白线的干净线稿，拿来约束 AI 出图。适合线稿变成片。"
+},
+{
+"no": 379,
+"slug": "m-lsd",
+"zh": "结构直线",
+"en": "M-LSD Structural Lines",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "只留笔直的线段，房间和街景变成骨架。适合建筑、室内。"
+},
+{
+"no": 380,
+"slug": "mean-shift-segmentation",
+"zh": "均值漂移",
+"en": "Mean Shift Segmentation",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "颜色合并成大片平涂，像剪纸。适合插画化。"
+},
+{
+"no": 381,
+"slug": "monocular-depth-map",
+"zh": "单目深度图",
+"en": "Monocular Depth Map",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "近处亮、远处暗，只剩前后关系。适合景深和 2.5D 幕后。"
+},
+{
+"no": 382,
+"slug": "normal-map",
+"zh": "法线贴图",
+"en": "Normal Map",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "紫蓝底上用红绿表示朝向，像游戏贴图。适合三维幕后。"
+},
+{
+"no": 383,
+"slug": "openpose",
+"zh": "姿态骨架",
+"en": "OpenPose Skeleton",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "人变成彩色关节和连线。适合舞蹈、运动、动作迁移。"
+},
+{
+"no": 384,
+"slug": "point-cloud-proxy",
+"zh": "点云",
+"en": "Point Cloud Proxy",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "画面散成一粒粒悬浮的点，跟着深浅起伏。适合扫描、记忆、消散。"
+},
+{
+"no": 385,
+"slug": "quickshift-superpixels",
+"zh": "快速漂移超像素",
+"en": "Quickshift Superpixels",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "色块大小随内容变，细节处碎、平坦处整。适合油画底稿。"
+},
+{
+"no": 386,
+"slug": "random-walker-segmentation",
+"zh": "随机游走分割",
+"en": "Random Walker Segmentation",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "点几个种子，边界自己长出来。适合过程演示。"
+},
+{
+"no": 387,
+"slug": "saliency-map",
+"zh": "注意力热图",
+"en": "Saliency Map",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "人眼先看哪里，哪里就亮。适合讲构图和封面。"
+},
+{
+"no": 388,
+"slug": "scribble-control",
+"zh": "涂鸦控制图",
+"en": "Scribble Control",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "几笔粗线的涂鸦，交给 AI 补成画。适合“随手画变大片”。"
+},
+{
+"no": 389,
+"slug": "segmentation-boundaries",
+"zh": "分割边界线",
+"en": "Segmentation Boundaries",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "原图上描一圈黄线，标出每块的边。适合标注感。"
+},
+{
+"no": 390,
+"slug": "semantic-segmentation-map",
+"zh": "语义分割图",
+"en": "Semantic Segmentation Map",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "天、墙、人、地各是一种纯色。适合自动驾驶和 AI 出图幕后。"
+},
+{
+"no": 391,
+"slug": "signed-distance-field",
+"zh": "有向距离场",
+"en": "Signed Distance Field",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "一圈圈等距的波纹从轮廓往外扩。适合科技背景和标题底纹。"
+},
+{
+"no": 392,
+"slug": "skeletonization",
+"zh": "骨架化",
+"en": "Skeletonization",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "粗形状瘦成一根中线。适合书法、路网。"
+},
+{
+"no": 393,
+"slug": "slic-superpixels",
+"zh": "SLIC 超像素",
+"en": "SLIC Superpixels",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "画面切成大小均匀的小色块。适合马赛克与像素之间的风格。"
+},
+{
+"no": 394,
+"slug": "soft-edge",
+"zh": "柔边图",
+"en": "Soft Edges",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "轮廓发虚发亮，像呼吸的光。适合柔和的线稿控制。"
+},
+{
+"no": 395,
+"slug": "trimap",
+"zh": "三分图",
+"en": "Trimap",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "白是主体、黑是背景、灰是拿不准。适合抠像幕后。"
+},
+{
+"no": 396,
+"slug": "watershed-regions",
+"zh": "分水岭",
+"en": "Watershed Regions",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "像水流汇到各自的谷里，画面分成一片片流域。适合有机感分割。"
+},
+{
+"no": 397,
+"slug": "wireframe-overlay",
+"zh": "线框覆盖",
+"en": "Wireframe Overlay",
+"kind": "machine",
+"decade": "遮罩与控制",
+"text": "一张随明暗起伏的网格盖在画面上。适合三维、科技、扫描。"
+},
+{
+"no": 398,
+"slug": "channel-mixer",
+"zh": "通道混合",
+"en": "Channel Mixer",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "红绿蓝互相掺，得到不真实的整体偏色。适合梦境、怀旧。"
+},
+{
+"no": 399,
+"slug": "color-blindness-simulation",
+"zh": "色弱模拟",
+"en": "Color-Blindness Simulation",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "一半原色，一半是色弱者看到的样子。适合无障碍设计话题。"
+},
+{
+"no": 400,
+"slug": "color-inversion",
+"zh": "反相",
+"en": "Color Inversion",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "明暗和颜色全部翻过来。适合惊吓、闪回、节拍点。"
+},
+{
+"no": 401,
+"slug": "color-negative",
+"zh": "彩色负片",
+"en": "Color Negative",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "橙色片基上的反色影像，像拿底片对着光看。适合回忆、冲印。"
+},
+{
+"no": 402,
+"slug": "cyanotype-simulation",
+"zh": "数码蓝晒",
+"en": "Cyanotype Simulation",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "算出来的普鲁士蓝，比手工蓝晒更干净。适合图纸、植物。"
+},
+{
+"no": 403,
+"slug": "decorrelation-stretch",
+"zh": "去相关拉伸",
+"en": "Decorrelation Stretch",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "微小色差被推到极端，岩壁上能显出旧画。适合考古、发现。"
+},
+{
+"no": 404,
+"slug": "duotone-mapping",
+"zh": "双色调",
+"en": "Duotone Mapping",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "暗部一色、亮部一色，立刻像音乐海报。适合封面和片头。"
+},
+{
+"no": 405,
+"slug": "gamma-curve",
+"zh": "伽马曲线",
+"en": "Gamma Curve",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "同一画面三种明暗曲线并排。适合调色教学。"
+},
+{
+"no": 406,
+"slug": "hsv-channel-split",
+"zh": "HSV 分解",
+"en": "HSV Channel Split",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "色相、饱和、明度各一格。适合讲颜色原理。"
+},
+{
+"no": 407,
+"slug": "hue-rotation",
+"zh": "色相旋转",
+"en": "Hue Rotation",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "整个画面的颜色绕着色环走一圈。适合迷幻、音乐。"
+},
+{
+"no": 408,
+"slug": "indexed-color-palette",
+"zh": "索引色",
+"en": "Indexed Color Palette",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "只准用十六种颜色，过渡变成色带。适合复古电脑。"
+},
+{
+"no": 409,
+"slug": "k-means-color-quantization",
+"zh": "聚类减色",
+"en": "K-Means Color Quantization",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "颜色归并成几种主色，像丝网版。适合提取配色。"
+},
+{
+"no": 410,
+"slug": "lab-opponent-channels",
+"zh": "Lab 对立色",
+"en": "Lab Opponent Channels",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "红绿一格、黄蓝一格，看清冷暖分布。适合调色教学。"
+},
+{
+"no": 411,
+"slug": "levels-stretch",
+"zh": "色阶拉伸",
+"en": "Levels Stretch",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "把最暗推到黑、最亮推到白，画面立刻通透。适合前后对比。"
+},
+{
+"no": 412,
+"slug": "luminance",
+"zh": "亮度灰度",
+"en": "Luminance Grayscale",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "按人眼感受转黑白，不偏色也不发灰。适合一切黑白底。"
+},
+{
+"no": 413,
+"slug": "multispectral-composite",
+"zh": "多光谱合成",
+"en": "Multispectral Composite",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "植被变红、水变黑，像卫星片。适合地理、环境。"
+},
+{
+"no": 414,
+"slug": "reinhard-color-transfer",
+"zh": "色彩迁移",
+"en": "Reinhard Color Transfer",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "把另一张图的色调搬过来。适合统一几段素材的颜色。"
+},
+{
+"no": 415,
+"slug": "rgb-channel-isolation",
+"zh": "三原色拆分",
+"en": "RGB Channel Isolation",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "红绿蓝三张各站一格。适合讲屏幕和印刷。"
+},
+{
+"no": 416,
+"slug": "saturation-boost",
+"zh": "饱和度增强",
+"en": "Saturation Boost",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "颜色推满，糖果一样扎眼。适合美食、旅行。"
+},
+{
+"no": 417,
+"slug": "sepia-matrix",
+"zh": "棕褐矩阵",
+"en": "Sepia Matrix",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "一条公式做出的老照片棕。适合快速怀旧。"
+},
+{
+"no": 418,
+"slug": "solarization-filter",
+"zh": "数码中途曝光",
+"en": "Solarization Filter",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "亮部翻回去，出现金属般的边线。适合时装、实验。"
+},
+{
+"no": 419,
+"slug": "white-balance-shift",
+"zh": "白平衡偏移",
+"en": "White Balance Shift",
+"kind": "machine",
+"decade": "颜色与减色",
+"text": "从冷蓝滑到暖黄，时间感跟着变。适合昼夜、情绪转变。"
+},
+{
+"no": 420,
+"slug": "1-bit-threshold",
+"zh": "1 位阈值",
+"en": "1-Bit Threshold",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "一刀切成纯黑纯白，没有中间层次。适合硬朗海报。"
+},
+{
+"no": 421,
+"slug": "ansi-16-color-terminal",
+"zh": "ANSI 终端画",
+"en": "ANSI 16-Color Terminal",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "十六色方块字拼出的画面，像老论坛的登录屏。适合黑客、怀旧。"
+},
+{
+"no": 422,
+"slug": "ascii-art-render",
+"zh": "字符渲染",
+"en": "ASCII Art Render",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "用带颜色的字符堆出明暗。适合编程、开源话题。"
+},
+{
+"no": 423,
+"slug": "atkinson-dither",
+"zh": "Atkinson 抖动",
+"en": "Atkinson Dither",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "早期苹果电脑的点阵味，高光发白、点子疏朗。适合复古科技。"
+},
+{
+"no": 424,
+"slug": "bayer-ordered-dither",
+"zh": "Bayer 有序抖动",
+"en": "Bayer Ordered Dither",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "规则的十字网点铺出灰阶。适合掌机和像素风。"
+},
+{
+"no": 425,
+"slug": "blue-noise-dither",
+"zh": "蓝噪声抖动",
+"en": "Blue-Noise Dither",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "点子均匀又看不出规律，最耐看的抖动。适合细腻的单色插画。"
+},
+{
+"no": 426,
+"slug": "brick-mosaic",
+"zh": "积木拼图",
+"en": "Brick Mosaic",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "画面变成一块块带凸点的积木。适合童趣和反差。"
+},
+{
+"no": 427,
+"slug": "charcoal-contour",
+"zh": "炭笔轮廓",
+"en": "Charcoal Contours",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "粗黑的炭条边，纸面带粉。适合情绪人像。"
+},
+{
+"no": 428,
+"slug": "circle-packing-mosaic",
+"zh": "圆片拼贴",
+"en": "Circle Packing Mosaic",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "大小不同的圆片挤满画面。适合活泼的几何风。"
+},
+{
+"no": 429,
+"slug": "cross-stitch-pattern",
+"zh": "十字绣",
+"en": "Cross-Stitch Pattern",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "一格一个叉，布纹透出来。适合手工、节日。"
+},
+{
+"no": 430,
+"slug": "crosshatching",
+"zh": "交叉排线",
+"en": "Crosshatching",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "暗处多叠几层斜线，像钢笔插图。适合书籍感。"
+},
+{
+"no": 431,
+"slug": "delaunay-triangle-mosaic",
+"zh": "三角剖分",
+"en": "Delaunay Triangle Mosaic",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "画面碎成低多边形三角块。适合科技和游戏感。"
+},
+{
+"no": 432,
+"slug": "emboss-2",
+"zh": "浮雕",
+"en": "Embossed Relief",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "整张画压成灰色石板上的凸纹。适合章节底图。"
+},
+{
+"no": 433,
+"slug": "floydsteinberg-dither",
+"zh": "误差扩散抖动",
+"en": "Floyd–Steinberg Dither",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "细密的虫纹状黑白点，灰阶最准。适合老杂志、传真。"
+},
+{
+"no": 434,
+"slug": "halftone-dot-screen",
+"zh": "彩色网点",
+"en": "Halftone Dot Screen",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "四色网点叠出颜色，近看全是圆点。适合波普、漫画。"
+},
+{
+"no": 435,
+"slug": "hexagonal-pixels",
+"zh": "六边形像素",
+"en": "Hexagonal Pixels",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "蜂窝格子代替方像素。适合科幻界面。"
+},
+{
+"no": 436,
+"slug": "mezzotint",
+"zh": "美柔汀",
+"en": "Mezzotint",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "从黑里刮出亮部，颗粒细密厚重。适合静物、夜景。"
+},
+{
+"no": 437,
+"slug": "pencil-sketch",
+"zh": "铅笔素描",
+"en": "Pencil Sketch",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "白纸上细灰线加淡淡排线。适合手稿变实景。"
+},
+{
+"no": 438,
+"slug": "pixelation-2",
+"zh": "最近邻像素化",
+"en": "Nearest-Neighbor Pixelation",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "直接放大成硬边方块。适合打码、复古游戏。"
+},
+{
+"no": 439,
+"slug": "risograph-register-error",
+"zh": "孔版套印错位",
+"en": "Risograph Registration Error",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "两三种油墨没对齐，边上露出彩边。适合独立出版感。"
+},
+{
+"no": 440,
+"slug": "simplex-noise",
+"zh": "单纯形噪声",
+"en": "Simplex Noise",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "云一样的柔和噪声慢慢流动。适合雾、水、抽象底。"
+},
+{
+"no": 441,
+"slug": "spiral-halftone",
+"zh": "螺旋网线",
+"en": "Spiral Halftone",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "一根越转越粗细变化的螺旋线画出整张脸。适合人像海报。"
+},
+{
+"no": 442,
+"slug": "stipple-pointillism",
+"zh": "点刻",
+"en": "Stipple Pointillism",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "全靠墨点的疏密表现明暗。适合科学插图。"
+},
+{
+"no": 443,
+"slug": "truchet-tiles",
+"zh": "特鲁谢拼砖",
+"en": "Truchet Tiles",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "弧线小砖随机拼接，暗处线粗、亮处线细。适合图案背景。"
+},
+{
+"no": 444,
+"slug": "voronoi-mosaic",
+"zh": "沃罗诺伊镶嵌",
+"en": "Voronoi Mosaic",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "像彩色玻璃一样的不规则多边形。适合教堂、碎裂。"
+},
+{
+"no": 445,
+"slug": "watercolor-wash",
+"zh": "水彩晕染",
+"en": "Watercolor Wash",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "颜色成片化开，边上积一圈深色。适合绘本和旅行。"
+},
+{
+"no": 446,
+"slug": "woodcut-print",
+"zh": "木刻版画",
+"en": "Woodcut Print",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "粗刀痕顺着明暗走，只有黑白。适合民俗、鲁迅时代。"
+},
+{
+"no": 447,
+"slug": "worley-cellular-noise",
+"zh": "细胞噪声",
+"en": "Worley Cellular Noise",
+"kind": "machine",
+"decade": "印刷与抖动",
+"text": "像细胞、鹅卵石一样的格子慢慢蠕动。适合微观、岩浆。"
+},
+{
+"no": 448,
+"slug": "aliasing-jaggies",
+"zh": "锯齿",
+"en": "Aliasing Jaggies",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "斜线全是台阶，像没开抗锯齿的老游戏。适合低分辨率怀旧。"
+},
+{
+"no": 449,
+"slug": "bayer-cfa-mosaic",
+"zh": "传感器马赛克",
+"en": "Bayer CFA Mosaic",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "放大看到红绿蓝小格，就是相机刚拍下的样子。适合讲相机原理。"
+},
+{
+"no": 450,
+"slug": "bit-plane-slicing",
+"zh": "位平面切片",
+"en": "Bit-Plane Slicing",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "按二进制位拆成几张黑白图，越往后越像雪花。适合讲数据。"
+},
+{
+"no": 451,
+"slug": "block-glitch",
+"zh": "区块故障",
+"en": "Block Glitch",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "成块的画面错位、串色。适合黑客、系统崩溃。"
+},
+{
+"no": 452,
+"slug": "chroma-subsampling",
+"zh": "色度抽样",
+"en": "Chroma Subsampling",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "亮度清楚、颜色糊成大块。适合讲压缩。"
+},
+{
+"no": 453,
+"slug": "chromatic-aberration",
+"zh": "色差",
+"en": "Chromatic Aberration",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "越靠边红蓝越分家。适合紧张感和镜头味。"
+},
+{
+"no": 454,
+"slug": "color-channel-noise",
+"zh": "彩色噪点",
+"en": "Color Channel Noise",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "暗处爬满红绿蓝噪点，像高感夜拍。适合夜戏、偷拍。"
+},
+{
+"no": 455,
+"slug": "hot-pixel-noise",
+"zh": "热噪点",
+"en": "Hot Pixel Noise",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "固定位置的几颗亮点一直不灭。适合长曝光、监控。"
+},
+{
+"no": 456,
+"slug": "jpeg-compression-artifacts",
+"zh": "JPEG 压缩痕",
+"en": "JPEG Compression Artifacts",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "8×8 的方块和边上的蚊噪。适合网图、转发多次的梗。"
+},
+{
+"no": 457,
+"slug": "lcd-subpixel-view",
+"zh": "液晶子像素",
+"en": "LCD Subpixel View",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "凑近屏幕看到的红绿蓝竖条。适合屏幕特写。"
+},
+{
+"no": 458,
+"slug": "ntsc",
+"zh": "NTSC 串色",
+"en": "NTSC Composite Bleed",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "颜色往右拖、边上有彩虹爬行。适合八九十年代电视。"
+},
+{
+"no": 459,
+"slug": "palette-glitch",
+"zh": "调色板错乱",
+"en": "Palette Glitch",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "颜色表被打乱，画面还在、颜色全错。适合游戏崩溃。"
+},
+{
+"no": 460,
+"slug": "rgb-channel-split",
+"zh": "三色分离",
+"en": "RGB Channel Split",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "红、绿、蓝三个影子错开抖动。适合节拍、故障。"
+},
+{
+"no": 461,
+"slug": "rolling-shutter-wobble",
+"zh": "果冻效应",
+"en": "Rolling Shutter Wobble",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "画面像果冻一样左右扭。适合车载、震动。"
+},
+{
+"no": 462,
+"slug": "scanline-displacement",
+"zh": "扫描线位移",
+"en": "Scanline Displacement",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "一行行各自左右错开。适合信号干扰。"
+},
+{
+"no": 463,
+"slug": "screen-tearing",
+"zh": "画面撕裂",
+"en": "Screen Tearing",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "上下两半不是同一瞬间，中间一道裂口。适合游戏、卡顿。"
+},
+{
+"no": 464,
+"slug": "tv-static-snow",
+"zh": "电视雪花",
+"en": "TV Static Snow",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "没有信号时的黑白雪花盖过画面。适合换台、断联。"
+},
+{
+"no": 465,
+"slug": "vhs-tracking-noise",
+"zh": "录像带跟踪噪声",
+"en": "VHS Tracking Noise",
+"kind": "machine",
+"decade": "视频与故障",
+"text": "底部一条扭曲带着白噪往上爬。适合家庭录像、恐怖片。"
+},
+{
+"no": 466,
+"slug": "anamorphic-projection",
+"zh": "变形投影",
+"en": "Anamorphic Projection",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "画面被拉成斜长一片，换个角度才正。适合街头立体画话题。"
+},
+{
+"no": 467,
+"slug": "barrel-lens-warp",
+"zh": "桶形畸变",
+"en": "Barrel Lens Warp",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "中间鼓、四边弯，像监控或运动相机。适合第一视角。"
+},
+{
+"no": 468,
+"slug": "bloom",
+"zh": "泛光",
+"en": "Bloom",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "亮处溢出一层柔光。适合梦幻、霓虹。"
+},
+{
+"no": 469,
+"slug": "crystal-ball-refraction",
+"zh": "水晶球折射",
+"en": "Crystal Ball Refraction",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "球里是倒过来的小世界。适合占卜、旅行、转场。"
+},
+{
+"no": 470,
+"slug": "diffraction-spikes",
+"zh": "衍射星芒",
+"en": "Diffraction Spikes",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "亮点长出十字光刺，像太空望远镜。适合夜景、宇宙。"
+},
+{
+"no": 471,
+"slug": "displacement-map",
+"zh": "置换贴图",
+"en": "Displacement Map",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "画面顺着另一张纹理起伏。适合布料、水面标题。"
+},
+{
+"no": 472,
+"slug": "droste-recursion",
+"zh": "画中画递归",
+"en": "Droste Recursion",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "画面里套着自己，一层层往里缩。适合循环、套娃话题。"
+},
+{
+"no": 473,
+"slug": "fisheye-distortion",
+"zh": "鱼眼",
+"en": "Fisheye Distortion",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "圆形画面，四周极度弯曲。适合滑板、门镜。"
+},
+{
+"no": 474,
+"slug": "frosted-glass",
+"zh": "磨砂玻璃",
+"en": "Frosted Glass",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "隔着毛玻璃看，只剩色块和影子。适合遮挡、浴室、隐私。"
+},
+{
+"no": 475,
+"slug": "kaleidoscope-mirror",
+"zh": "镜面万花筒",
+"en": "Kaleidoscope Mirror",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "几面镜子对折出对称花纹。适合转场和音乐。"
+},
+{
+"no": 476,
+"slug": "linear-motion-blur",
+"zh": "线性动态模糊",
+"en": "Linear Motion Blur",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "整个画面朝一个方向拖。适合速度、甩镜。"
+},
+{
+"no": 477,
+"slug": "liquify-brush",
+"zh": "液化",
+"en": "Liquify Brush",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "像手指推颜料，局部鼓起或收缩。适合变形、搞笑。"
+},
+{
+"no": 478,
+"slug": "metaballs",
+"zh": "融球",
+"en": "Metaballs",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "几个液滴靠近就粘成一团，里面映着画面。适合液态标题。"
+},
+{
+"no": 479,
+"slug": "mirror-tiling",
+"zh": "镜像平铺",
+"en": "Mirror Tiling",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "画面和自己的镜像拼成壁纸。适合图案背景。"
+},
+{
+"no": 480,
+"slug": "mobius-transformation",
+"zh": "莫比乌斯变换",
+"en": "Möbius Transformation",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "直线全变成圆弧，空间绕着两点流动。适合数学、迷幻。"
+},
+{
+"no": 481,
+"slug": "newtons-rings",
+"zh": "牛顿环",
+"en": "Newton’s Rings",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "一圈圈彩色干涉环，像玻璃压着胶片。适合光学、复古扫描。"
+},
+{
+"no": 482,
+"slug": "optical-caustics",
+"zh": "焦散",
+"en": "Optical Caustics",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "水底晃动的亮网纹盖在画面上。适合泳池、海底、玻璃杯。"
+},
+{
+"no": 483,
+"slug": "perspective-warp",
+"zh": "透视变形",
+"en": "Perspective Warp",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "画面躺成一块往远处退的面。适合片头字幕和地面。"
+},
+{
+"no": 484,
+"slug": "pincushion-distortion",
+"zh": "枕形畸变",
+"en": "Pincushion Distortion",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "四边往里凹，中间被捏紧。适合望远、紧张。"
+},
+{
+"no": 485,
+"slug": "projection-mapping",
+"zh": "投影映射",
+"en": "Projection Mapping",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "画面投在转角的两面墙上。适合展览、舞台。"
+},
+{
+"no": 486,
+"slug": "radial-zoom-blur",
+"zh": "径向缩放模糊",
+"en": "Radial Zoom Blur",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "从中心往外炸开的速度线。适合冲击、穿越。"
+},
+{
+"no": 487,
+"slug": "swirl",
+"zh": "漩涡",
+"en": "Swirl",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "中心拧成一个漩涡。适合晕眩、回忆入口。"
+},
+{
+"no": 488,
+"slug": "thin-film-iridescence",
+"zh": "薄膜虹彩",
+"en": "Thin-Film Iridescence",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "像肥皂泡和油膜的流动彩光。适合美妆、未来感。"
+},
+{
+"no": 489,
+"slug": "thin-plate-spline-warp",
+"zh": "薄板样条变形",
+"en": "Thin-Plate Spline Warp",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "拉几个点，整张画像橡皮膜一样跟着变。适合表情变形。"
+},
+{
+"no": 490,
+"slug": "tilt-shift-miniature-look",
+"zh": "移轴微缩",
+"en": "Tilt-Shift Miniature",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "上下虚、中间清，街景像玩具模型。适合城市俯拍。"
+},
+{
+"no": 491,
+"slug": "wave-displacement",
+"zh": "波浪位移",
+"en": "Wave Displacement",
+"kind": "machine",
+"decade": "空间与光学",
+"text": "整张画像水面一样起伏。适合梦境、热浪。"
+},
+{
+"no": 492,
+"slug": "anisotropic-diffusion",
+"zh": "各向异性扩散",
+"en": "Anisotropic Diffusion",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "平面磨光，边线保留。适合干净的插画底。"
+},
+{
+"no": 493,
+"slug": "bilateral-filter",
+"zh": "双边滤波",
+"en": "Bilateral Filter",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "磨皮不糊边。适合人像、卡通化第一步。"
+},
+{
+"no": 494,
+"slug": "box-blur",
+"zh": "方框模糊",
+"en": "Box Blur",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "带点方形味道的快速模糊。适合背景虚化。"
+},
+{
+"no": 495,
+"slug": "classical-image-inpainting",
+"zh": "传统修补",
+"en": "Classical Image Inpainting",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "划痕和水印被周围颜色补上。适合老照片修复。"
+},
+{
+"no": 496,
+"slug": "dark-channel-dehaze",
+"zh": "暗通道去雾",
+"en": "Dark Channel Dehaze",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "灰雾散开，远处颜色回来。适合风光前后对比。"
+},
+{
+"no": 497,
+"slug": "fourier-high-pass-filter",
+"zh": "高通滤波",
+"en": "Fourier High-Pass Filter",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "只留细节，灰底上像浅浮雕。适合锐化原理。"
+},
+{
+"no": 498,
+"slug": "fourier-low-pass-filter",
+"zh": "低通滤波",
+"en": "Fourier Low-Pass Filter",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "只留大块明暗，细节全没了。适合讲“远看近看”。"
+},
+{
+"no": 499,
+"slug": "fourier-magnitude-spectrum",
+"zh": "频谱图",
+"en": "Fourier Magnitude Spectrum",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "画面变成中心发亮的星芒图案。适合数学、信号。"
+},
+{
+"no": 500,
+"slug": "frame-differencing",
+"zh": "帧差",
+"en": "Frame Differencing",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "只有动的地方亮起来。适合监控、舞蹈。"
+},
+{
+"no": 501,
+"slug": "gaussian-blur",
+"zh": "高斯模糊",
+"en": "Gaussian Blur",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "最自然的均匀虚化。适合标题背景。"
+},
+{
+"no": 502,
+"slug": "kuwahara-filter",
+"zh": "Kuwahara 油画化",
+"en": "Kuwahara Filter",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "细节变成一刷一刷的平涂，边还清楚。适合实拍变油画。"
+},
+{
+"no": 503,
+"slug": "median-filter",
+"zh": "中值滤波",
+"en": "Median Filter",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "椒盐噪点消失，画面略带蜡感。适合去噪对比。"
+},
+{
+"no": 504,
+"slug": "morphological-closing",
+"zh": "形态学闭运算",
+"en": "Morphological Closing",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "小黑洞被填平，暗线消失。适合笔画修补。"
+},
+{
+"no": 505,
+"slug": "morphological-gradient",
+"zh": "形态学梯度",
+"en": "Morphological Gradient",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "膨胀减腐蚀，得到粗而匀的轮廓。适合描边字。"
+},
+{
+"no": 506,
+"slug": "morphological-opening",
+"zh": "形态学开运算",
+"en": "Morphological Opening",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "小亮点被抹掉，亮部变成块。适合去星点。"
+},
+{
+"no": 507,
+"slug": "multi-scale-retinex",
+"zh": "多尺度 Retinex",
+"en": "Multi-Scale Retinex",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "逆光里的暗部和亮部同时看清。适合夜景、逆光。"
+},
+{
+"no": 508,
+"slug": "non-local-means-denoise",
+"zh": "非局部均值去噪",
+"en": "Non-Local Means Denoising",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "拿相似的小块互相平均，噪点没了纹理还在。适合夜拍修复。"
+},
+{
+"no": 509,
+"slug": "optical-flow-vector-field",
+"zh": "光流箭头",
+"en": "Optical Flow Vectors",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "满屏小箭头指着每个点往哪动。适合讲运动。"
+},
+{
+"no": 510,
+"slug": "rolling-ball-background",
+"zh": "滚球去背景",
+"en": "Rolling-Ball Background",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "不匀的底光被扣掉，只剩主体。适合显微、扫描件。"
+},
+{
+"no": 511,
+"slug": "seam-carving",
+"zh": "接缝裁剪",
+"en": "Seam Carving",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "画面变窄，主体却不变形。适合横改竖话题。"
+},
+{
+"no": 512,
+"slug": "temporal-echo",
+"zh": "时间残影",
+"en": "Temporal Echo",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "动作拖出一串前几帧的影子。适合舞蹈、梦境。"
+},
+{
+"no": 513,
+"slug": "total-variation-denoising",
+"zh": "全变分去噪",
+"en": "Total Variation Denoising",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "平面更平、边更硬，像矢量画。适合卡通底稿。"
+},
+{
+"no": 514,
+"slug": "unsharp-mask",
+"zh": "反锐化掩模",
+"en": "Unsharp Mask",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "边缘两侧加深加亮，看着更清楚。适合前后对比。"
+},
+{
+"no": 515,
+"slug": "wiener-deblurring",
+"zh": "维纳去模糊",
+"en": "Wiener Deblurring",
+"kind": "machine",
+"decade": "滤镜与运动",
+"text": "糊的画面被找回细节，边上带一圈波纹。适合修复、刑侦。"
+},
+{
+"no": 516,
+"slug": "canvas-extension-schematic",
+"zh": "画面外扩",
+"en": "Canvas Extension",
+"kind": "machine",
+"decade": "AI 流程",
+"text": "原图居中，四周由 AI 补出来。适合横竖互转。"
+},
+{
+"no": 517,
+"slug": "controlnet-conditioning",
+"zh": "ControlNet 条件",
+"en": "ControlNet Conditioning",
+"kind": "machine",
+"decade": "AI 流程",
+"text": "左边是线稿或姿态，右边是照着它生成的图。适合讲可控出图。"
+},
+{
+"no": 518,
+"slug": "forward-diffusion-noising",
+"zh": "前向加噪",
+"en": "Forward Diffusion Noising",
+"kind": "machine",
+"decade": "AI 流程",
+"text": "画面一步步被噪点吞没。倒着放就是 AI 出图。"
+},
+{
+"no": 519,
+"slug": "frame-interpolation",
+"zh": "补帧",
+"en": "Frame Interpolation",
+"kind": "machine",
+"decade": "AI 流程",
+"text": "两帧之间算出新帧，动作变顺。适合慢放、老片修复。"
+},
+{
+"no": 520,
+"slug": "image-prompt-adapter",
+"zh": "图像提示",
+"en": "Image Prompt Adapter",
+"kind": "machine",
+"decade": "AI 流程",
+"text": "拿一张图当提示词，借走它的气质。适合统一风格。"
+},
+{
+"no": 521,
+"slug": "image-to-image-diffusion",
+"zh": "图生图",
+"en": "Image-to-Image Diffusion",
+"kind": "machine",
+"decade": "AI 流程",
+"text": "草图或照片先加噪，再重画成另一种样子。适合风格转换。"
+},
+{
+"no": 522,
+"slug": "latent-space-interpolation",
+"zh": "潜空间插值",
+"en": "Latent Space Interpolation",
+"kind": "machine",
+"decade": "AI 流程",
+"text": "一张图平滑地长成另一张。适合变形转场。"
+},
+{
+"no": 523,
+"slug": "lora-style-adapter",
+"zh": "LoRA 风格",
+"en": "LoRA Style Adapter",
+"kind": "machine",
+"decade": "AI 流程",
+"text": "小模型教会 AI 一种固定画风。适合栏目统一视觉。"
+},
+{
+"no": 524,
+"slug": "masked-generation",
+"zh": "遮罩生成",
+"en": "Masked Generation",
+"kind": "machine",
+"decade": "AI 流程",
+"text": "画面先是空格子，一块块补全。适合 AI 出图过程。"
+},
+{
+"no": 525,
+"slug": "patch-tokenization-grid",
+"zh": "切块成词元",
+"en": "Patch Tokenization Grid",
+"kind": "machine",
+"decade": "AI 流程",
+"text": "画面切成一格格小方块排开。适合讲 AI 怎么读图。"
+},
+{
+"no": 526,
+"slug": "seamless-tiling",
+"zh": "无缝平铺",
+"en": "Seamless Tiling",
+"kind": "machine",
+"decade": "AI 流程",
+"text": "左右上下都能接上的图案。适合壁纸、布料。"
+},
+{
+"no": 527,
+"slug": "super-resolution",
+"zh": "超分辨率",
+"en": "Super-Resolution",
+"kind": "machine",
+"decade": "AI 流程",
+"text": "一条线扫过，马赛克变清晰。适合修复前后对比。"
+}
+]
