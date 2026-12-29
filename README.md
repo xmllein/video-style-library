@@ -4,7 +4,7 @@
 
 **在线打开：<https://xmllein.github.io/video-style-library/>**
 
-> A browser-based library for making short videos: 13 renderable skins, 63 motion templates, 11 layouts, 326 live visual effects and 264 named motion techniques. Pick, preview, edit the text and export an MP4 in Chrome. Your files stay in the browser. The interface is in Chinese.
+> A browser-based library for making short videos: 13 renderable skins, 71 motion templates, 11 layouts, 326 live visual effects and 264 named motion techniques. Pick, preview, edit the text and export an MP4 in Chrome. Your files stay in the browser. The interface is in Chinese.
 
 ## 里面有什么
 
@@ -13,7 +13,9 @@
 | 审美 | 视频风格 | 101，其中 13 套皮肤能直接套动作导出 |
 | 审美 | 年代史与机器技法 | 527 = 年代史 333 + 机器技法 194，326 种有样片、能直接套 |
 | 专业认知 | 动效手法 | 264，循环小动画加提示词 |
-| 自己的风格 | 动作白模 | 63，去掉颜色字体只留骨架 |
+| 专业认知 | 镜头配方 | 150，每个有参数表、易错点和参考代码，来自 video-shotcraft |
+| 专业认知 | 口播动效 | 108，按口播挑字卡、标注、数据和转场，来自 video-talkcraft，本库只放说明和链接 |
+| 自己的风格 | 动作白模 | 71，去掉颜色字体只留骨架 |
 | 自己的风格 | 版式 | 11，人、看板、录屏怎么摆 |
 | 自己的风格 | 风格混搭 | 挑几种两两组合，看中的收进库 |
 | 自己的风格 | 我的指纹 | 配色、栏目名、章节进度、形象、浓淡，每条片自动带上 |
@@ -61,7 +63,7 @@ node video-style-library/tools/serve.mjs
 
 `目录.md`、`catalog.json`、`data/films.json` 自动生成，不要手改。
 
-检查脚本要先 `npm install`，并装好 Chrome（路径不在默认位置时用 `CHROME=` 指定）。先启动服务，再跑 `node tools/check.mjs 输出目录 look`，后一项还可以写 `moves`、`own`、`studio`、`out`、`out2`。
+检查脚本要先 `npm install`，并装好 Chrome（路径不在默认位置时用 `CHROME=` 指定）。先启动服务，再跑 `node tools/check.mjs 输出目录 look`，后一项还可以写 `moves`、`talk`、`own`、`studio`、`out`、`out2`。
 
 ## 许可
 

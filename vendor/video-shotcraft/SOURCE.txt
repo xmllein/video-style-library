@@ -1,0 +1,4 @@
+https://github.com/Vincentwei1021/video-shotcraft
+版本 7c8f06b6720833a48809f2201d8085b78fa4a486 2026-12-29
+Apache License 2.0，见 LICENSE。手法出处见 shots/ATTRIBUTION.md
+shots 是镜头配方卡，demos 是参考代码（Remotion），lib 是公用组件。原文件未改动，没有收录它的截图、贴图、音频和成片
