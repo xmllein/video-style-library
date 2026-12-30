@@ -192,6 +192,8 @@ pauseLabel();
 addEventListener("hashchange", () => { const k = location.hash.slice(1); if (TABS[k] && k !== tab) go(k); });
 
 if (TABS[location.hash.slice(1)]) tab = location.hash.slice(1);
+// 做片页的“在工作库里看”带着搜索词过来
+$("#q").value = new URLSearchParams(location.search).get("q") || "";
 drawTray();
 draw();
 // 留给检查脚本（tools/check.mjs）和控制台用

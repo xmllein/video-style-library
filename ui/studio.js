@@ -11,6 +11,7 @@ import { meColors } from "../engine/me.js";
 import { parseAdts, writeMp4 } from "../engine/mp4.js";
 import { $, h, toast, select, download, loadImage } from "./dom.js";
 import { loadMe, loadSkins, loadFilm, keepFilm, readJson, toLibrary, HOSTED } from "./store.js";
+import { knowBox, openAll, lint } from "./know.js";
 
 const Q = new URLSearchParams(location.search);
 const [atlas, me, mySkins] = await Promise.all([Promise.all(["atlas", "machine"].map((n) => readJson(`data/${n}.json`))).then((v) => v.flat().filter(Boolean)), loadMe(), loadSkins()]);
@@ -146,7 +147,7 @@ playBtn.onclick = async () => {
 const say = (text) => { const el = $("#say"); if (el) el.textContent = text; };
 const keep = () => keepFilm(film);
 /** 片单改了：存浏览器，重画当前这一格 */
-const touch = () => { keep(); show(Math.min(t, length() - .01)); };
+const touch = () => { keep(); checkup(); show(Math.min(t, length() - .01)); };
 const field = (name, control) => h("label", { class: "f" }, h("span", {}, name), control);
 const button = (label, onclick, attrs = {}) => h("button", { class: "btn", ...attrs, onclick }, label);
 const input = (attrs) => h("input", { type: "text", ...attrs });
@@ -222,14 +223,17 @@ function sceneBox(s, i) {
   return h("div", { class: "sc" },
     h("header", {}, h("b", {}, String(i + 1)), select({ label: "动作", value: s.move, options: MOVE_OPTIONS, onchange: changeMove }),
       icon("看", "看这一段", () => { stop(); t = startsAt() + Math.min(1.8, sceneLength(s) * .6); show(); }), icon("↑", "上移", () => move(-1)), icon("↓", "下移", () => move(1)), icon("×", "删掉", remove)),
+    usesMove(s.layout) && knowBox(s, { swap: changeMove, open: film.scenes.length <= 4 }),
     field("版式", select({ value: s.layout || "full", options: LAYOUT_OPTIONS, onchange: (v) => { if (v === "full") delete s.layout; else s.layout = v; redo(); } })),
+    h("div", { class: "code" }, `${LAYOUT[s.layout || "full"].desc}。用在：${LAYOUT[s.layout || "full"].fit}`),
     ["head-bar", "title-board"].includes(s.layout) && field("标题条", input({ value: s.head || "", placeholder: "这一段讲什么", oninput: (e) => { s.head = e.target.value; touch(); } })),
     s.layout === "talk-cards" && field("浮卡", lines((s.cards || []).join("\n"), { rows: 3, placeholder: "一行一张，最多 6 张" }, (rows) => { s.cards = rows; touch(); })),
     usesMove(s.layout) ? Object.keys(s.data).map((k) => dataField(s.data, k)) : h("div", { class: "code" }, "这种版式不显示动作"),
     field("字幕", lines((s.captions || (s.caption ? [s.caption] : [])).join("\n"), { rows: 1, placeholder: "一行一句，按字数分配时间" }, (rows) => { delete s.caption; if (rows.length) s.captions = rows; else delete s.captions; touch(); })),
     field("秒数", h("input", { type: "number", min: .8, step: .1, value: sceneLength(s), oninput: (e) => { if (+e.target.value >= .8) { s.dur = +e.target.value; touch(); } } })),
     field("章节", input({ value: s.part || "", placeholder: "相同的算一章，用在顶部进度条", oninput: (e) => { const v = e.target.value.trim(); if (v) s.part = v; else delete s.part; touch(); } })),
-    i > 0 && field("换场", select({ value: s.trans || "skin-wipe", options: TRANS_OPTIONS, onchange: (v) => { s.trans = v; touch(); } })));
+    i > 0 && field("换场", select({ value: s.trans || "skin-wipe", options: TRANS_OPTIONS, onchange: (v) => { s.trans = v; redo(); } })),
+    i > 0 && h("div", { class: "code" }, s.trans === "none" ? "不加换场，直接切。讲同一主题的连续几段用它，人和框不动" : MOVE[s.trans || "skin-wipe"].desc + "。" + MOVE[s.trans || "skin-wipe"].beat));
 }
 
 // ───── 库里的片单
@@ -276,11 +280,20 @@ const assetBox = () => box("素材", h("div", { class: "code" }, "文件只在�
     ? [filePick("screen", "录屏", "video/*,image/*", "不选就用示范界面"), filePick("talk", "口播人像", "video/*,image/*", "人像竖框和满屏口播用，不选就用头像"), filePick("avatar", "头像", "video/*,image/*", "不选就用示范人物（AI 虚构）"), filePick("body", "透明人像", "video/webm,image/png,image/webp", "抠好像的 PNG 或 WebM，替换剪影")]
     : filePick("footage", "视频", "video/*", "不选就用示范素材"),
   filePick("audio", "声音", "audio/*,video/*", "口播或配乐，从头对齐"));
+/** 片单体检的结果，片单一改就重算；点一条跳到那一段 */
+const checkEl = h("div", { class: "lint" });
+function checkup() {
+  const L = mode === "film" ? lint(film) : [];
+  const jump = (i) => { const el = sceneEls[i]; if (!el) return; stop(); t = film.scenes.slice(0, i).reduce((a, x) => a + sceneLength(x), 0) + Math.min(1.8, sceneLength(film.scenes[i]) * .6); show(); el.scrollIntoView({ block: "center", behavior: "smooth" }); };
+  checkEl.replaceChildren(h("b", {}, L.length ? `体检：${L.length} 处可以改` : "体检：没发现问题"), ...L.map((x) => h("button", { onclick: () => jump(x.at) }, x.text)));
+  checkEl.classList.toggle("ok", !L.length);
+}
 function scenesBox() {
   const add = () => { const m = MOVE["count-up"]; film.scenes.push({ move: m.slug, dur: m.dur, data: structuredClone(m.data) }); form(); touch(); };
   const list = film.scenes.map(sceneBox);
   sceneEls = list;
-  return box(`片单 · ${film.scenes.length} 段`, list, button("加一段", add));
+  const fold = (open) => button(open ? "认知全展开" : "全收起", () => { openAll(film.scenes, open); form(); });
+  return box(`片单 · ${film.scenes.length} 段`, checkEl, h("div", { class: "acts" }, fold(true), fold(false)), list, button("加一段", add));
 }
 const exportBox = () => box("导出",
   field("清晰度", select({ value: px, options: [[720, "720p"], [1080, "1080p"], [2160, "4K"]], onchange: (v) => { px = +v; show(); } })),
@@ -299,6 +312,7 @@ function form() {
   $("#mode").replaceChildren(...[["film", "动作片单"], ["video", "整段视频换年代"]].map(([k, name]) => h("button", { "aria-selected": String(k === mode), onclick: () => { stop(); mode = k; t = 0; form(); show(); } }, name)));
   sceneEls = [];
   $("#side").replaceChildren(...[lookBox(), assetBox(), mode === "film" && scenesBox(), exportBox()].filter(Boolean));
+  checkup();
   label();
 }
 
