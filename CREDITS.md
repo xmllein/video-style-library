@@ -12,7 +12,7 @@ MIT 只覆盖本库的代码和自己写的文字。下面这些内容按各自�
 | lemo-opuscar 样片（`previews/op-*`） | [Lemo-Opuscar by Lemomo (LemoLab)](https://github.com/lemomo-ai/lemo-opuscar) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，已裁剪、缩小、去声。风格文件是 CC BY-NC，没有收录，只用自己的话概括。片中第三方素材见下 |
 | explainer-video 样片（`previews/ev-*`） | [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | MIT，许可在 [licenses/explainer-video-MIT.txt](licenses/explainer-video-MIT.txt) |
 | stickman-video-director 样片（`previews/st-*`） | [doorlessai/stickman-video-director](https://github.com/doorlessai/stickman-video-director) | MIT，许可在 [licenses/stickman-video-director-MIT.txt](licenses/stickman-video-director-MIT.txt)。部分是本库作者用它做的片 |
-| 作者的成片（`previews/my-*`） | 本库作者 | 只供看风格，不在 MIT 范围内。“实物连锁反应”“锻打火花”里的 3D 模型来自 NVIDIA SimReady Assets，CC BY 4.0 |
+| 作者的成片（`previews/my-*`） | 本库作者 | 只供看风格，不在 MIT 范围内。“实物连锁反应”“锻打火花”“蜡笔立体书”里的 3D 模型来自 [NVIDIA SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，已转换格式、压缩贴图，部分改色 |
 | AI 样片（`previews/ai-*`）、示范头像、雨巷素材（`content/demo/`） | Higgsfield 生成 | 人物为虚构 |
 | 三层结构、动作白模化、风格混搭、个人指纹这几个想法 | 一条讲“视觉素材库”的口播视频 | 只借方法。代码、文案、配色、示例名称都是本库自己写的，没有收录原视频的画面、栏目名和形象 |
 | 字体（`fonts/`） | 思源黑体、思源宋体（Noto CJK）、站酷快乐体、JetBrains Mono、League Spartan | SIL OFL 1.1，中文字体已裁剪字符，许可全文在 `fonts/OFL-*.txt` |

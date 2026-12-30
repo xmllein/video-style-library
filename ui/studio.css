@@ -1,0 +1,27 @@
+/* 做片页：左边预览和播放条，右边四块表单 */
+.bar .seg { margin-right: auto; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 22px; align-items: start; max-width: 1720px; margin: auto; padding: 20px var(--pad) 60px; }
+.stage { position: sticky; top: 78px; display: grid; gap: 12px; }
+.stage canvas { display: block; max-width: 100%; max-height: calc(100vh - 170px); margin: auto; border-radius: 10px; background: #111; box-shadow: var(--shadow-up); }
+.ctl { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+.ctl .btn { min-width: 60px; }
+.ctl input { flex: 1; min-width: 0; }
+.ctl output { min-width: 96px; padding-right: 8px; text-align: right; font-size: 13px; color: var(--mut); font-variant-numeric: tabular-nums; }
+
+.side { display: grid; gap: 14px; }
+.side .f > div { min-width: 0; display: grid; gap: 4px; }
+.side .box > .btn { justify-self: start; }
+.side .acts select { width: auto; max-width: 190px; }
+#say { margin: 0; font-size: 13px; color: var(--mut); white-space: pre-line; }
+#say:empty { display: none; }
+
+/* 片单里的一段 */
+.sc { display: grid; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--soft); transition: border-color .12s; }
+.sc.on { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.sc header { display: flex; align-items: center; gap: 6px; }
+.sc header b { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--on); color: var(--onink); font: 600 12px/22px system-ui, sans-serif; text-align: center; font-variant-numeric: tabular-nums; }
+.sc header select { flex: 1; min-width: 0; font-weight: 600; }
+.sc header .btn.icon { width: 28px; height: 28px; font-size: 13px; }
+.sc .f { grid-template-columns: 62px minmax(0, 1fr); }
+
+@media (max-width: 960px) { .work { grid-template-columns: 1fr; } .stage { position: static; } }

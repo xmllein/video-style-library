@@ -1,0 +1,126 @@
+/* 两个页面共用：颜色和尺寸、顶栏、按钮、选择片、输入框、下拉、提示。只在这里定颜色，别处一律用变量 */
+@font-face { font-family: "SL Sans"; src: url(../fonts/sans-bold.otf); font-weight: 700; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --bg: #f4f5f7; --card: #fff; --soft: #f1f2f5; --chip: #eceef2;
+  --ink: #101318; --mut: #5f6873; --faint: #8c949e;
+  --line: #e2e5ea; --line2: #cdd2d9;
+  --on: #101318; --onink: #fff;
+  --accent: #2a5be8; --ring: rgba(42, 91, 232, .28);
+  --media: #d9dce1;
+  --shadow: 0 1px 2px rgba(16, 19, 24, .05);
+  --shadow-up: 0 12px 32px -14px rgba(16, 19, 24, .22), 0 2px 6px rgba(16, 19, 24, .06);
+  --r: 14px;      /* 卡片、面板 */
+  --rc: 9px;      /* 按钮、输入框、下拉 */
+  --ch: 32px;     /* 所有控件一样高 */
+  --pad: 28px;    /* 页面左右留白 */
+  --title: "SL Sans", system-ui, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d0f12; --card: #16191d; --soft: #1e2227; --chip: #22262c;
+    --ink: #eceef1; --mut: #9aa2ad; --faint: #6f7781;
+    --line: #262a30; --line2: #3a4049;
+    --on: #eceef1; --onink: #0d0f12;
+    --accent: #8db2ff; --ring: rgba(141, 178, 255, .32);
+    --media: #23272d;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow-up: 0 14px 34px -14px rgba(0, 0, 0, .7), 0 2px 6px rgba(0, 0, 0, .3);
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.6 system-ui, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--title); font-weight: 700; margin: 0; }
+
+/* ───── 顶栏 */
+.top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px var(--pad); display: grid; gap: 10px; }
+.bar { display: flex; align-items: center; gap: 12px; }
+.bar h1 { font-size: 19px; line-height: var(--ch); white-space: nowrap; letter-spacing: .01em; margin-right: 8px; }
+.bar .tools { display: flex; gap: 8px; margin-left: auto; }
+
+/* 分区标签：一层一组，组内像分段开关 */
+nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.layer { display: flex; align-items: center; gap: 8px; }
+.layer > b { font-weight: 400; font-size: 12.5px; color: var(--faint); white-space: nowrap; }
+.seg { display: flex; gap: 2px; padding: 3px; background: var(--chip); border-radius: 11px; }
+.seg button { border: 0; background: none; height: 28px; padding: 0 12px; border-radius: 8px; cursor: pointer; white-space: nowrap; font-size: 14px; color: var(--mut); }
+.seg button:hover { color: var(--ink); }
+.seg button span { margin-left: 6px; font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.seg button[aria-selected=true] { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: var(--shadow); }
+
+/* ───── 按钮 */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: var(--ch); padding: 0 12px; border: 1px solid var(--line2); border-radius: var(--rc); background: var(--card); color: var(--ink); font-size: 13.5px; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: border-color .12s, background .12s; }
+.btn:hover { border-color: var(--faint); background: var(--soft); }
+.btn:active { transform: translateY(.5px); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.main { background: var(--on); border-color: var(--on); color: var(--onink); font-weight: 600; }
+.btn.main:hover { opacity: .88; }
+.btn.icon { width: var(--ch); padding: 0; flex: none; }
+
+/* ───── 选择片 */
+.chip { display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border: 0; border-radius: 99px; background: var(--chip); color: var(--ink); font-size: 13.5px; white-space: nowrap; cursor: pointer; transition: background .12s; }
+.chip:hover { background: var(--line2); }
+.chip i { font-style: normal; font-size: 12px; margin-left: 6px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed=true] { background: var(--on); color: var(--onink); }
+.chip[aria-pressed=true] i { color: inherit; opacity: .65; }
+
+/* ───── 输入框和下拉：一样高、一样的边、一样的圆角 */
+input[type=text], input[type=search], input[type=number], textarea, select {
+  height: var(--ch); padding: 0 11px; border: 1px solid var(--line2); border-radius: var(--rc); background: var(--card); color: var(--ink); font-size: 13.5px; max-width: 100%; transition: border-color .12s, box-shadow .12s;
+}
+input[type=text]:hover, input[type=search]:hover, input[type=number]:hover, textarea:hover, select:hover { border-color: var(--faint); }
+input[type=text]:focus, input[type=search]:focus, input[type=number]:focus, textarea:focus, select:focus-visible { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+::placeholder { color: var(--faint); }
+textarea { height: auto; min-height: var(--ch); padding: 6px 11px; line-height: 1.45; resize: vertical; field-sizing: content; display: block; }
+input[type=checkbox] { width: 15px; height: 15px; margin: 0; accent-color: var(--on); flex: none; }
+input[type=range] { accent-color: var(--on); }
+input[type=file] { font-size: 13px; color: var(--mut); max-width: 100%; }
+input[type=file]::file-selector-button { height: 28px; margin-right: 10px; padding: 0 10px; border: 1px solid var(--line2); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
+input[type=file]::file-selector-button:hover { background: var(--soft); border-color: var(--faint); }
+.check { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; font-size: 13.5px; cursor: pointer; }
+
+/* 下拉：收起时和输入框一个样，右边一个小箭头；文字太长就省略 */
+select {
+  appearance: none; min-width: 148px; padding-right: 30px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%237f8791' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 11px center;
+}
+/* 展开的列表：新版 Chrome 可以自己画，统一成圆角浮层。不支持的浏览器用系统自带的列表 */
+@supports (appearance: base-select) {
+  select, ::picker(select) { appearance: base-select; }
+  select { display: inline-block; line-height: calc(var(--ch) - 2px); }
+  select::picker-icon { display: none; }
+  ::picker(select) { margin: 5px 0; padding: 5px; min-width: anchor-size(width); max-height: min(420px, 62vh); overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: var(--shadow-up); scrollbar-width: thin; }
+  select option { display: flex; align-items: center; gap: 12px; min-height: 30px; padding: 0 10px; border-radius: 7px; font-size: 13.5px; font-weight: 400; line-height: 1.3; color: var(--ink); white-space: nowrap; cursor: pointer; }
+  select option:hover, select option:focus-visible { background: var(--soft); outline: 0; }
+  select option:checked { font-weight: 600; background: var(--chip); }
+  select option::checkmark { order: 1; margin-left: auto; content: "✓"; font-size: 12px; color: var(--mut); }
+  select optgroup { padding-top: 8px; font-size: 12px; font-weight: 400; line-height: 22px; color: var(--faint); text-indent: 10px; }
+  select optgroup option { text-indent: 0; }
+  select optgroup:first-child { padding-top: 2px; }
+}
+
+/* ───── 面板和表单行 */
+.box { display: grid; gap: 10px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+.box h2 { font-size: 15px; line-height: 1.3; }
+.f { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 13.5px; }
+.f > span:first-child { color: var(--mut); }
+.f input[type=text], .f input[type=number], .f textarea, .f select { width: 100%; }
+.acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.code { font: 12px/1.5 var(--mono); color: var(--faint); overflow-wrap: anywhere; }
+progress { width: 100%; height: 6px; accent-color: var(--accent); }
+
+/* ───── 提示 */
+#toast { position: fixed; left: 50%; bottom: 84px; z-index: 7; transform: translate(-50%, 10px); padding: 9px 16px; border-radius: 99px; background: var(--on); color: var(--onink); font-size: 13.5px; box-shadow: var(--shadow-up); opacity: 0; pointer-events: none; transition: .2s; }
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 700px) { :root { --pad: 14px; } .bar { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,0 +1,87 @@
+/* 图鉴页：搜索、筛选面板、卡片列表、片单条、混搭和指纹两个分区 */
+#q { flex: 0 1 380px; min-width: 160px; padding-left: 34px; border-radius: 99px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%237f8791' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5L13 13'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 12px center; }
+main { max-width: 1720px; margin: auto; padding: 20px var(--pad) 120px; }
+
+/* ───── 筛选面板：左边一列名字对齐，右边是选择片和下拉 */
+.panel { display: grid; gap: 14px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+#intro { margin: 0; max-width: 86ch; color: var(--mut); font-size: 13.5px; text-wrap: pretty; }
+#filters { display: grid; gap: 8px; }
+#filters:empty { display: none; }
+.row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: start; }
+.row > b { font-weight: 400; font-size: 13px; line-height: 28px; color: var(--faint); white-space: nowrap; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.opts select { height: 28px; border-radius: 8px; }
+@supports (appearance: base-select) { .opts select { line-height: 26px; } }
+
+/* 条数和排序 */
+.status { display: flex; align-items: center; gap: 10px; min-height: var(--ch); margin: 16px 0 4px; }
+#count { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; color: var(--mut); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+#count .also { margin-left: 14px; color: var(--faint); }
+#sortbar { display: flex; gap: 8px; margin-left: auto; }
+
+/* ───── 卡片 */
+.group { margin: 26px 0 12px; font-size: 18px; line-height: 1.3; }
+.group:first-child { margin-top: 12px; }
+.group small { margin-left: 8px; font: 400 13px system-ui, sans-serif; color: var(--faint); font-variant-numeric: tabular-nums; }
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: start; }
+.grid.tall { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.end { height: 1px; }
+.card { display: flex; flex-direction: column; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); transition: box-shadow .16s, border-color .16s; content-visibility: auto; contain-intrinsic-size: auto 440px; }
+.card:hover { border-color: var(--line2); box-shadow: var(--shadow-up); }
+.media { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: var(--media); }
+.swap { position: relative; }
+.swap .btn { position: absolute; right: 8px; top: 8px; height: 26px; padding: 0 9px; font-size: 12.5px; }
+.shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
+.shot .tip { position: absolute; left: 10px; bottom: 10px; padding: 3px 10px; border-radius: 99px; background: rgba(0, 0, 0, .66); color: #fff; font-size: 12px; }
+
+.b { display: grid; gap: 8px; padding: 13px 15px 15px; }
+.b h3 { display: flex; justify-content: space-between; align-items: start; gap: 8px; font-size: 16px; line-height: 1.4; }
+.b p { margin: 0; text-wrap: pretty; }
+.tag { flex: none; margin-top: 2px; padding: 4px 8px; border-radius: 6px; background: var(--soft); color: var(--mut); font: 400 12px/1 system-ui, sans-serif; white-space: nowrap; }
+.tag.todo { background: #ffe3a3; color: #5a3c00; }
+.demo { font-size: 13px; line-height: 1.5; color: var(--mut); text-wrap: pretty; }
+.demo b { margin-right: 6px; font-weight: 600; color: var(--ink); }
+.b dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; font-size: 13.5px; }
+.b dt { color: var(--faint); }
+.b dd { margin: 0; overflow-wrap: anywhere; }
+.ask { padding: 9px 11px; border-radius: 8px; background: var(--soft); font-size: 13.5px; }
+.b .acts { margin-top: 4px; }
+.sw { display: flex; height: 14px; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; }
+.sw i { flex: 1; }
+.keep { display: inline-flex; gap: 6px; }
+.keep input { width: 9.5em; }
+
+details { font-size: 13.5px; }
+summary { color: var(--mut); cursor: pointer; }
+details[open] summary { margin-bottom: 6px; }
+pre { max-height: 260px; margin: 6px 0; padding: 10px; overflow: auto; border-radius: 8px; background: var(--soft); font: 12px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.pics { display: grid; gap: 8px; margin-top: 8px; }
+.pics figure { margin: 0; }
+.pics img { display: block; width: 100%; border-radius: 8px; }
+.pics figcaption { font-size: 12px; color: var(--mut); overflow-wrap: anywhere; }
+.empty { padding: 60px 0; color: var(--mut); text-align: center; }
+
+/* ───── 底部的片单条 */
+#tray { position: fixed; left: 50%; bottom: 18px; z-index: 6; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px); padding: 8px 8px 8px 18px; border: 1px solid var(--line2); border-radius: 14px; background: var(--card); box-shadow: var(--shadow-up); font-size: 13.5px; }
+#tray span { max-width: 52vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ───── 我的指纹 */
+.ownwrap { display: grid; grid-template-columns: minmax(320px, 420px) minmax(0, 1fr); gap: 22px; align-items: start; }
+.ownview { position: sticky; top: 124px; display: grid; gap: 8px; }
+.ownview canvas { width: auto; max-width: 100%; max-height: 72vh; margin: auto; border-radius: var(--r); }
+.ownview p { margin: 0; }
+.own { gap: 14px; }
+.own .f { align-items: start; }
+.own .f > span:first-child { line-height: 28px; }
+.own small { display: block; margin-top: 6px; font-size: 12px; color: var(--faint); }
+.cols { display: grid; gap: 10px; justify-items: start; }
+.cols > div { display: flex; flex-wrap: wrap; gap: 12px; }
+.col { display: grid; justify-items: center; gap: 3px; font-size: 12.5px; color: var(--mut); }
+.col input { width: 46px; height: 32px; padding: 0; border: 1px solid var(--line2); border-radius: 8px; background: none; cursor: pointer; }
+.rng { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 28px; }
+.rng input { flex: 1; min-width: 0; }
+.rng output { min-width: 3em; text-align: right; font-variant-numeric: tabular-nums; color: var(--mut); }
+
+@media (max-width: 900px) { .ownwrap { grid-template-columns: 1fr; } .ownview { position: static; } }
+@media (max-width: 700px) { #q { flex: 1 1 100%; order: 3; } .row { grid-template-columns: 1fr; gap: 2px; } .status { flex-wrap: wrap; } #sortbar { margin-left: 0; } }

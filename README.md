@@ -4,18 +4,18 @@
 
 **在线打开：<https://xmllein.github.io/video-style-library/>**
 
-> A browser-based library for making short videos: 13 renderable skins, 71 motion templates, 11 layouts, 326 live visual effects and 264 named motion techniques. Pick, preview, edit the text and export an MP4 in Chrome. Your files stay in the browser. The interface is in Chinese.
+> A browser-based library for making short videos: 16 renderable skins, 79 motion templates, 11 layouts, 326 live visual effects and 264 named motion techniques. Pick, preview, edit the text and export an MP4 in Chrome. Your files stay in the browser. The interface is in Chinese.
 
 ## 里面有什么
 
 | 层 | 分区 | 数量 |
 | --- | --- | --- |
-| 审美 | 视频风格 | 101，其中 13 套皮肤能直接套动作导出 |
+| 审美 | 视频风格 | 107，其中 16 套皮肤能直接套动作导出 |
 | 审美 | 年代史与机器技法 | 527 = 年代史 333 + 机器技法 194，326 种有样片、能直接套 |
 | 专业认知 | 动效手法 | 264，循环小动画加提示词 |
 | 专业认知 | 镜头配方 | 150，每个有参数表、易错点和参考代码，来自 video-shotcraft |
 | 专业认知 | 口播动效 | 108，按口播挑字卡、标注、数据和转场，来自 video-talkcraft，本库只放说明和链接 |
-| 自己的风格 | 动作白模 | 71，去掉颜色字体只留骨架 |
+| 自己的风格 | 动作白模 | 79，去掉颜色字体只留骨架 |
 | 自己的风格 | 版式 | 11，人、看板、录屏怎么摆 |
 | 自己的风格 | 风格混搭 | 挑几种两两组合，看中的收进库 |
 | 自己的风格 | 我的指纹 | 配色、栏目名、章节进度、形象、浓淡，每条片自动带上 |
@@ -55,7 +55,7 @@ node video-style-library/tools/serve.mjs
 | 加什么 | 改哪里 |
 | --- | --- |
 | 样片（风格、动作、版式） | `node tools/add.mjs 文件 --type 风格 --name 名字`，需要 ffmpeg，步骤见 [入库方法.md](入库方法.md) |
-| 新皮肤 | `engine/skins.js`：继承 `Skin`，改颜色字体；说明写进 `data/skins-info.mjs` |
+| 新皮肤 | `engine/skins.js`：继承 `Skin`，改颜色字体；说明写进 `data/skins-info.mjs`，示范片写进 `data/skin-demos.mjs` |
 | 新动作 | `engine/moves-b.js`：加一条 `add(...)`，只用 `s.text` `s.panel` `s.line` 等方法，不写颜色 |
 | 新版式 | `engine/layouts.js` |
 | 新画面效果 | `engine/eras.js` 或 `engine/machine.js`：加一条 `e("slug", "GLSL")`，再跑 `node tools/era-render.mjs slug` 出样片 |
