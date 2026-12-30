@@ -86,11 +86,11 @@ const HEAVY = new Set(["slam-behind", "jump-punch", "number-burst", "intro-count
 export function lint(film) {
   const S = film.scenes, out = [], say = (at, text) => out.push({ at, text }), shown = (x) => usesMove(x.layout), len = (x) => x.dur || MOVE[x.move].dur, n = (i) => `第 ${i + 1} 段`;
   S.forEach((x, i) => {
-    const m = MOVE[x.move], prev = S[i - 1], caps = x.captions || (x.caption ? [x.caption] : []), chars = caps.join("").length;
+    const m = MOVE[x.move], prev = S[i - 1], caps = x.captions || (x.caption ? [x.caption] : []), chars = Math.round(caps.join("").replace(/\s/g, "").replace(/[A-Za-z]+/g, (w) => "x".repeat(Math.ceil(w.length / 3))).length); /* 英文单词三个字母算一个字 */
     if (prev && shown(x) && shown(prev) && prev.move === x.move) say(i, `${n(i)}和上一段都是“${m.zh}”，相邻两段换一个动作`);
     // 动作自带的秒数里已经留了落定后的停顿，短掉四分之一以上才算切掉
     if (shown(x) && len(x) < m.dur * .75) say(i, `${n(i)}只有 ${len(x)} 秒，“${m.zh}”走完要 ${m.dur} 秒，动作会被切掉`);
-    if (chars / len(x) > 6) say(i, `${n(i)}字幕 ${chars} 个字只给了 ${len(x)} 秒，念不完，至少要 ${Math.ceil(chars / 5 * 10) / 10} 秒`);
+    /* 片单带着配音时，秒数是照真人声音定的，真人说得比每秒 6 个字快 */ if (chars / len(x) > (film.voice ? 9 : 6)) say(i, `${n(i)}字幕 ${chars} 个字只给了 ${len(x)} 秒，念不完，至少要 ${Math.ceil(chars / 5 * 10) / 10} 秒`);
     if (prev && (x.layout || "full") === (prev.layout || "full") && x.layout && shown(x) && (x.trans || "skin-wipe") !== "none") say(i, `${n(i)}和上一段同是“${LAYOUT[x.layout].zh}”，换场写成“直接切”，人和框才不跳`);
   });
   const heavy = S.map((x, i) => [x, i]).filter(([x]) => shown(x) && HEAVY.has(x.move));

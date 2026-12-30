@@ -62,7 +62,7 @@ async function useVoice() {
     if (names.voice !== src || ownAudio) return;
     audio = buf;
     audioEl = new Audio(src);
-    names.audio = `片单自带的配音（合成女声，${buf.duration.toFixed(0)} 秒）。改了秒数或字幕就对不上，换成自己的`;
+    names.audio = `片单自带的配音（${buf.duration.toFixed(0)} 秒）。改了秒数或字幕就对不上，换成自己的`;
   } catch { names.voice = ""; }
 }
 const needImage = (url) => loadImage(url).then((i) => i || Promise.reject(new Error("图片打不开")));
