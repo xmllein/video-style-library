@@ -1,5 +1,6 @@
 // 版式：一段画面里，人、看板、录屏、标题条各摆在哪。动作画进看板（子画布），所以任意动作能放进任意版式。
 // at(R, k) 返回各块的位置，R 是可用区域。block：face 人像竖框、board 看板、avatar 圆头像、head 标题条、screen 录屏、talk 满屏口播、cards 侧边卡
+import { rnd } from "./kit.js";
 import { Kit, E, seg, lerp } from "./kit.js";
 const G = 30, cut = (R, p, side) => (side ? [{ ...R, w: R.w * p - G / 2 }, { ...R, x: R.x + R.w * p + G / 2, w: R.w * (1 - p) - G / 2 }] : [{ ...R, h: R.h * p - G / 2 }, { ...R, y: R.y + R.h * p + G / 2, h: R.h * (1 - p) - G / 2 }]);
 const corner = (R, k, p = .3) => { const h = Math.min(R.w, R.h) * (k.port ? .28 : p); return { x: R.x + R.w - h * .9, y: R.y + R.h - h * .92, w: h, h }; };
@@ -12,6 +13,8 @@ export const LAYOUTS = [
   ["head-bar", "头像＋标题条＋大屏", "左上圆头像接一条标题，下面是大看板", "一章里反复讲同一个主题，标题一直挂着", "人＋看板", (R, k) => { const h = k.port ? 170 : 132, o = { ...R, y: R.y + h + G * .8, h: R.h - h - G * .8 }; return { avatar: { x: R.x, y: R.y, w: h, h }, head: { x: R.x + h + 24, y: R.y + h * .14, w: R.w - h - 24, h: h * .72 }, board: o }; }],
   ["title-board", "标题条＋看板", "上面一条标题，下面整块看板，没有人", "演示、列表、图鉴翻页", "动作", (R, k) => { const h = k.port ? 130 : 100; return { head: { ...R, h }, board: { ...R, y: R.y + h + G * .7, h: R.h - h - G * .7 } }; }],
   ["talk", "满屏口播", "人占满画面，只有字幕", "开头第一句、转折、结尾", "人", (R, k) => ({ talk: { x: 0, y: 0, w: k.W, h: k.H }, noBoard: 1 })],
+  ["talk-note", "口播＋角上玻璃小卡", "人占满画面，右下角浮一张小看板，动作在小卡里演；竖屏时小卡在人的下半边", "口播里顺手亮一个词、一个数，不值得切走", "人＋看板", (R, k) => { const w = k.port ? R.w * .78 : R.w * .36, h = w * (k.port ? .5 : .58); return { talk: { x: 0, y: 0, w: k.W, h: k.H }, board: { x: k.port ? R.x + (R.w - w) / 2 : R.x + R.w - w, y: R.y + R.h - h, w, h } }; }],
+  ["wall-face", "两面素材墙夹着人", "人像在中间，两边各一面斜着的素材墙慢慢滑；竖屏时墙在上下", "讲“我攒了很多”“我见过很多”时垫在身后，不用另切画面", "人", (R, k) => { if (k.port) return { face: { ...R, y: R.y + R.h * .2, h: R.h * .6 }, wall: R, noBoard: 1 }; const w = R.w * .4; return { face: { ...R, x: R.x + (R.w - w) / 2, w }, wall: R, noBoard: 1 }; }],
   ["talk-cards", "口播＋侧边浮卡", "人占满画面，关键词卡从两侧依次飘出", "口播里点到几个词，不想切走", "人", (R, k) => ({ talk: { x: 0, y: 0, w: k.W, h: k.H }, cards: R, noBoard: 1 })],
   ["screen-note", "录屏＋说明板", "录屏占大头，旁边一块小看板补说明", "教操作：左边做，右边记重点", "录屏", (R, k) => { const [a, b] = cut(R, k.port ? .52 : .64, !k.port); return { screen: a, board: b }; }],
   ["screen-face", "满屏录屏＋头像", "录屏铺满，圆头像压在右下角", "长一点的实操演示", "录屏", (R, k) => ({ screen: R, avatar: corner(R, k), noBoard: 1 })],
@@ -25,6 +28,7 @@ const people = (k, s, X, Y, w, h) => { const c = k.c, m = k.media.talk || k.medi
 /** board(子画布) 由 moves.js 传进来，负责画动作。still 为真时不做进场（上一段也是这个版式） */
 export function drawLayout(k, s, x, t, board, still) {
   const L = LAYOUT[x.layout], R = room(k), P = L.at(R, k), c = k.c, go = (a, d = .5) => (still ? 1 : E.out(seg(t, a, a + d))), slide = (b, p, dx, dy, fn) => p > 0 && k.g(fn, { x: (1 - p) * dx, y: (1 - p) * dy, a: Math.min(1, p * 1.6) });
+  if (P.wall) { const b = P.wall, f = P.face, a = go(0, .7), band = (x, y, w, h, dir) => { c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); const hz = k.port, n = hz ? 2 : 3, cw = (hz ? h : w) / n, ch = cw * (hz ? 1.5 : .62), g = cw * .1, step = ch + g, off = ((t * 26 * dir) % step + step) % step; c.transform(1, hz ? 0 : dir * .07, hz ? dir * .07 : 0, 1, 0, 0); for (let i = 0; i < n; i++) for (let j = -2; j * step < (hz ? w : h) + step * 2; j++) { const u = (hz ? y : x) + i * cw + g / 2, v = (hz ? x : y) + j * step + off + (i % 2) * step * .5, X = hz ? v : u, Y = hz ? u : v, W2 = hz ? ch : cw - g, H2 = hz ? cw - g : ch, tone = rnd(i * 7 + j * 13 + (dir > 0 ? 3 : 0)) > .72 ? "accent2" : "paper"; s.panel(k, X, Y, W2, H2, { tone, r: 10 }); c.fillStyle = s.col(s.on(tone)); c.globalAlpha *= .28; c.fillRect(X + W2 * .12, Y + H2 * .2, W2 * (.3 + rnd(i + j * 5) * .4), H2 * .12); c.fillRect(X + W2 * .12, Y + H2 * .46, W2 * .5, H2 * .1); c.globalAlpha /= .28; } c.restore(); }; k.g(() => { if (k.port) { band(b.x, b.y, b.w, f.y - b.y - G, 1); band(b.x, f.y + f.h + G, b.w, b.y + b.h - f.y - f.h - G, -1); } else { band(b.x, b.y, f.x - b.x - G, b.h, 1); band(f.x + f.w + G, b.y, b.x + b.w - f.x - f.w - G, b.h, -1); } }, { a: a * .8 }); }
   if (P.talk) people(k, s, P.talk.x, P.talk.y, P.talk.w, P.talk.h);
   if (P.board) slide(P.board, go(.08), 0, 90, () => s.win(k, P.board.x, P.board.y, P.board.w, P.board.h, (X, Y, w, h) => { const q = sub(k, "board", w, h); board(q); k.c.drawImage(q.cv, X, Y, w, h); }));
   if (P.screen) slide(P.screen, go(.05), 0, 70, () => s.win(k, P.screen.x, P.screen.y, P.screen.w, P.screen.h));

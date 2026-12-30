@@ -178,6 +178,8 @@ export default function libraryTabs(app) {
     },
   };
 
+  /** 自己拆的条目没有样片：有白模就放白模，是版式就画版式，是皮肤就用皮肤画一个看板动作 */
+  const ownView = (x) => { const m = MOVE[x.move] || (x.skin && MOVE["bento-light"]); if (m) return kitCanvas(opt.ratio, m.dur + .5, m.trans ? 1.12 : m.dur * .9, (k, t) => { k.cap = false; drawMove(k, skinOf(x.skin || opt.skin), m, Math.min(t, m.dur)); }); return null; };
   // ───── 镜头配方
   const shots = {
     name: "镜头配方", layer: "专业认知", ph: "搜镜头：中文名、英文名、用途，比如 推近、转场、数据",
@@ -188,12 +190,12 @@ export default function libraryTabs(app) {
     selects: [["全部能量", power]],
     hay: (s) => text(s, "id", "card", "zh", "cat", "sum", "use", "energy") + " video-shotcraft 镜头配方",
     group: (s) => s.cat,
-    card: (s) => card(shotVideo(s),
-      title(s.zh, s.move && "能直接套"),
+    card: (s) => card(s.mine ? ownView(s) : shotVideo(s),
+      title(s.zh, s.mine ? "自己拆的" : s.move && "能直接套"),
       code(s.id),
       h("p", {}, s.sum),
       facts(["适合", s.use], ["时长", s.dur]),
-      acts(btn("复制镜头配置", () => copy(shotText(s), "镜头配置已复制"), 1), s.move && btn("去套皮肤", () => find("moves", s.move)), h("a", { class: "btn", href: s.md, target: "_blank" }, "看配方卡"))),
+      acts(btn("复制镜头配置", () => copy(shotText(s), "镜头配置已复制"), 1), s.move && btn("去套皮肤", () => find("moves", s.move)), s.skin && btn("去看皮肤", () => find("styles", s.skin)), s.mine ? more("做法和容易出错的地方", (box) => box.append(facts(["做法", s.how], ["容易出错", s.pits.join("；")]))) : h("a", { class: "btn", href: s.md, target: "_blank" }, "看配方卡"))),
   };
 
   // ───── 口播动效
@@ -206,12 +208,12 @@ export default function libraryTabs(app) {
     selects: [["全部能量", power]],
     hay: (s) => text(s, "id", "zh", "cat", "sum", "use", "input") + " video-talkcraft 口播动效",
     group: (s) => s.cat,
-    card: (s) => card(shotVideo(s, "talk"),
-      title(s.zh, s.move && "有相近白模"),
+    card: (s) => card(s.mine ? ownView(s) : shotVideo(s, "talk"),
+      title(s.zh, s.mine ? "自己拆的" : s.move && "有相近白模"),
       code(s.id),
       h("p", {}, s.sum),
       facts(["适合", s.use], ["要准备", s.input.join("、")], ["时长", s.dur]),
-      acts(btn("复制动效配置", () => copy(talkText(s), "动效配置已复制"), 1), s.move && btn("去看白模", () => find("moves", s.move)), h("a", { class: "btn", href: s.md, target: "_blank" }, "看配方卡"))),
+      acts(btn("复制动效配置", () => copy(talkText(s), "动效配置已复制"), 1), s.move && btn("去看白模", () => find("moves", s.move)), s.layout && btn("去看版式", () => find("layouts", s.layout)), s.mine ? more("做法和容易出错的地方", (box) => box.append(facts(["做法", s.how], ["容易出错", s.pits.join("；")]))) : h("a", { class: "btn", href: s.md, target: "_blank" }, "看配方卡"))),
   };
 
   // ───── 动效手法

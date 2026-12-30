@@ -6,6 +6,7 @@ import { h, copy } from "./dom.js";
 import { readJson } from "./store.js";
 
 const [KNOW, shots, talk, acts] = await Promise.all(["move-know", "shots", "talk", "moves"].map((n) => readJson(`data/${n}.json`)));
+{ const own = (await readJson("data/know-mine.json")) || {}; shots?.push(...(own.shots || [])); talk?.push(...(own.talk || [])); }
 const SHOT = new Map((shots || []).map((s) => [s.id, s])), TALK = new Map((talk || []).map((s) => [s.id, s])), ACT = new Map((acts || []).map((a) => [a.zh, a]));
 const KINDS = [
   { key: "shots", name: "镜头配方", tab: "shots", get: (id) => SHOT.get(id), say: "怎么拍：起停、快慢、错拍" },
@@ -13,7 +14,8 @@ const KINDS = [
   { key: "acts", name: "动效手法", tab: "acts", get: (id) => ACT.get(id), say: "写提示词、沟通时的准确叫法" },
 ];
 /** 这个动作相近的三类条目，去掉库里已经没有的 */
-export const knowOf = (slug) => Object.fromEntries(KINDS.map((k) => [k.key, ((KNOW || {})[slug]?.[k.key] || []).map(k.get).filter(Boolean)]));
+/** own 是片单里这一段自己写的（scene.know），排在前面；每类最多 5 个 */
+export const knowOf = (slug, own) => Object.fromEntries(KINDS.map((k) => [k.key, [...new Set([...(own?.[k.key] || []), ...(slug ? (KNOW || {})[slug]?.[k.key] || [] : [])])].map(k.get).filter(Boolean).slice(0, 5)]));
 
 /** 配方卡里“已知坑”那一节，一行一条。读过的记下来 */
 const pits = new Map();
@@ -33,14 +35,15 @@ function detail(kind, x, slug) {
     line("意思", x.mean), line("用在", x.use), line("提示词", x.ask),
     h("div", { class: "kl" }, h("button", { class: "btn", onclick: () => copy(x.ask, "提示词已复制") }, "复制提示词"), lib(x.zh)));
   const pit = h("div", { class: "kp", hidden: true }, h("b", {}, "容易出错"));
-  pitsOf(x.md).then((L) => { if (L.length) { pit.hidden = false; pit.append(h("ul", {}, L.map((t) => h("li", {}, t)))); } });
+  (x.mine ? Promise.resolve(x.pits || []) : pitsOf(x.md)).then((L) => { if (L.length) { pit.hidden = false; pit.append(h("ul", {}, L.map((t) => h("li", {}, t)))); } });
   return h("div", { class: "kd" },
     h("header", {}, h("b", {}, x.zh), h("span", {}, [x.cat, short(x.dur), short(x.energy) && "力度" + short(x.energy)].filter(Boolean).join(" · "))),
     x.move === slug && h("p", { class: "km" }, "这个动作就是它的白模，套皮肤就能导出。"),
-    line("画面", x.sum), line("用在", x.use), x.input && line("要有", x.input.join("、")),
+    x.mine && h("p", { class: "km" }, `本库自己从参考片里拆出来的${x.layout ? `，对应版式“${LAYOUT[x.layout]?.zh}”` : x.skin ? `，对应皮肤 ${x.skin}` : x.move && x.move !== slug ? `，白模是“${MOVE[x.move]?.zh}”` : ""}。`),
+    line("画面", x.sum), line("用在", x.use), x.input && line("要有", x.input.join("、")), line("做法", x.how),
     pit,
-    kind.key === "talk" && h("p", { class: "km" }, "它的配方卡和代码只能非商用。"),
-    h("div", { class: "kl" }, link("读配方卡", x.md), x.url && link("看样片", x.url), lib(x.zh)));
+    kind.key === "talk" && !x.mine && h("p", { class: "km" }, "它的配方卡和代码只能非商用。"),
+    h("div", { class: "kl" }, !x.mine && link("读配方卡", x.md), x.url && link("看样片", x.url), lib(x.zh)));
 }
 
 /** 干同一件事的其他动作：用途和口播类型重合最多的排前面，最多 5 个 */
@@ -51,11 +54,11 @@ export function alike(slug) {
 
 /** 记住每一段展开了没有、点开了哪个条目；整栏重画后还在 */
 const kept = new WeakMap();
-/** 片单里一段的专业认知。s 是那一段；swap(编号) 把这一段换成另一个动作；open 是第一次画时展不展开 */
-export function knowBox(s, { swap, open = true } = {}) {
-  const slug = s.move, m = MOVE[slug], K = knowOf(slug), st = kept.get(s) || { open, pick: "" };
+/** 片单里一段的专业认知。s 是那一段；swap(编号) 把这一段换成另一个动作；open 是第一次画时展不展开；bare 是这种版式不显示动作，只讲版式和参考片手法 */
+export function knowBox(s, { swap, open = true, bare = false } = {}) {
+  const slug = s.move, m = MOVE[slug], K = knowOf(bare ? "" : slug, s.know), st = kept.get(s) || { open, pick: "" };
   kept.set(s, st);
-  const out = h("div", {}), chips = [], same = alike(slug);
+  const out = h("div", {}), chips = [], same = bare ? [] : alike(slug), L = LAYOUT[s.layout || "full"];
   const show = (kind, x, el) => {
     const id = kind.key + ":" + (x.id || x.zh), same = st.pick === id;
     st.pick = same ? "" : id;
@@ -69,8 +72,9 @@ export function knowBox(s, { swap, open = true } = {}) {
     return el;
   }))));
   return h("details", { class: "know", open: st.open, ontoggle: (e) => (st.open = e.target.open) },
-    h("summary", {}, h("b", {}, "专业认知"), h("span", {}, [...m.rel, ...m.type.filter((t) => !m.rel.includes(t))].join(" · "))),
-    h("p", {}, m.desc + "。"), line("节奏", m.beat + "。"), !m.trans && line("例句", `“${m.say}”`), rows, out,
+    h("summary", {}, h("b", {}, "专业认知"), h("span", {}, bare ? L.zh : [...m.rel, ...m.type.filter((t) => !m.rel.includes(t))].join(" · "))),
+    bare ? h("p", {}, `${L.desc}。用在：${L.fit}。`) : [h("p", {}, m.desc + "。"), line("节奏", m.beat + "。"), !m.trans && line("例句", `“${m.say}”`)],
+    s.from && h("p", { class: "kf" }, h("b", {}, "参考片"), s.from), rows, out,
     swap && same.length > 0 && h("div", { class: "kr ks" }, h("b", { title: "干同一件事的其他动作，点一下就换，文案要重填" }, "可换成"), h("div", {}, same.map((x) => h("button", { class: "chip", title: `${x.desc}。例句“${x.say}”`, onclick: () => swap(x.slug) }, x.zh)))));
 }
 /** 全部展开或收起 */

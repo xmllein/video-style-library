@@ -1,6 +1,6 @@
 // 做片页（render.html）的入口：左边预览，右边改片单，最后在浏览器里编码成 MP4。
 // 两种模式：film 动作片单；video 整段视频换年代。
-import { Kit } from "../engine/kit.js";
+import { Kit, CLIPS, clipOf, clipTime } from "../engine/kit.js";
 import { SKINS, loadFonts } from "../engine/skins.js";
 import { MOVES, MOVE, drawFilm, filmLength } from "../engine/moves.js";
 import { demoOf } from "../data/skin-demos.mjs";
@@ -9,7 +9,7 @@ import { skinOf, valid, isMix, mixName } from "../engine/mix.js";
 import { LAYOUTS, LAYOUT, usesMove } from "../engine/layouts.js";
 import { meColors } from "../engine/me.js";
 import { parseAdts, writeMp4 } from "../engine/mp4.js";
-import { $, h, toast, select, download, loadImage } from "./dom.js";
+import { $, h, toast, select, download, loadImage, confirmBox } from "./dom.js";
 import { loadMe, loadSkins, loadFilm, keepFilm, readJson, toLibrary, HOSTED } from "./store.js";
 import { knowBox, openAll, lint } from "./know.js";
 
@@ -35,15 +35,36 @@ function fit(raw) {
 const wanted = /^films\/[^\/\\]+\.json$/.test(Q.get("load") || "") ? Q.get("load") : "", loaded = wanted && (await readJson(wanted));
 const carried = Q.has("film") && loadFilm()?.scenes?.length ? loadFilm() : null;
 const skinDemo = () => { const { poster, ...f } = demoOf(Q.get("skin")); return { ...f, skin: Q.get("skin") }; };
-let film = fit(loaded || carried || (Q.has("skin") && skinDemo()) || (await fetch("content/example.json").then((r) => r.json())));
+/** 默认片单：照参考片拆出来的那一条。“重置回默认”也回到它 */
+const getDefault = () => fetch("content/example.json", { cache: "no-store" }).then((r) => r.json());
+let film = fit(loaded || carried || (Q.has("skin") && skinDemo()) || (await getDefault()));
 /** 从库里哪个文件打开的；片名没改时“存进库”会覆盖它 */
 let openedFrom = loaded ? wanted : "";
 let mode = Q.has("era") ? "video" : "film", look = LOOKS[Q.get("era")] ? Q.get("era") : film.look, px = 1080, fps = 30;
 let t = 0, playing = false, busy = false;
 
 // ───── 素材：都留在本机浏览器里，不上传
-const M = { avatar: null, screen: null, body: null, street: null, footage: null, talk: null, mascot: await loadImage(me.mascot) }, names = {};
-let audio = null, audioEl = null;
+const M = { exact: true, avatar: null, screen: null, body: null, street: null, footage: null, talk: null, mascot: await loadImage(me.mascot) }, names = {};
+let audio = null, audioEl = null, ownAudio = false;
+/** 片单自带的配音（film.voice，只认 content/ 下的文件）。用户自己选了声音就不动；片单没带就清掉上一份自带的 */
+async function useVoice() {
+  if (ownAudio) return;
+  const src = /^content\/[\w\-\/]+\.(m4a|mp3)$/.test(film.voice || "") ? film.voice : "";
+  if (src === (names.voice || "")) return;
+  names.voice = src;
+  audioEl?.pause();
+  audio = audioEl = null;
+  delete names.audio;
+  if (!src) return;
+  try {
+    const c = new AudioContext(), buf = await c.decodeAudioData(await (await fetch(src)).arrayBuffer());
+    c.close();
+    if (names.voice !== src || ownAudio) return;
+    audio = buf;
+    audioEl = new Audio(src);
+    names.audio = `片单自带的配音（合成女声，${buf.duration.toFixed(0)} 秒）。改了秒数或字幕就对不上，换成自己的`;
+  } catch { names.voice = ""; }
+}
 const needImage = (url) => loadImage(url).then((i) => i || Promise.reject(new Error("图片打不开")));
 const loadVideo = (url) => new Promise((done, fail) => {
   const v = document.createElement("video");
@@ -54,6 +75,18 @@ const loadVideo = (url) => new Promise((done, fail) => {
   v.src = url;
 });
 const defaults = Promise.all([loadFonts(), loadVideo("content/demo/avatar.mp4").then((v) => (M.avatar = v)), needImage("content/demo/street.jpg").then((v) => (M.street = v)), loadVideo("content/demo/street.mp4").then((v) => (M.footage = v))]);
+/** 这一刻在场的段落（换场时前后两段都算）用到的立体片段，拨到对应的那一格 */
+async function seekClips(s) {
+  let a = 0;
+  for (const x of film.scenes) {
+    const m = MOVE[x.move], b = a + sceneLength(x), v = usesMove(x.layout) && s > a - .5 && s < b + .5 && clipOf({ ...m.data, ...x.data }.clip);
+    if (v) {
+      if (v.readyState < 2 && !v.error) await new Promise((done) => { const end = () => { clearTimeout(timer); done(); }, timer = setTimeout(end, 4000); v.addEventListener("loadeddata", end, { once: true }); v.addEventListener("error", end, { once: true }); });
+      if (v.readyState >= 2) await seekVideo(v, clipTime(v.duration, Math.max(0, Math.min(s - a, b - a)), m.clipFrom || 0));
+    }
+    a = b;
+  }
+}
 /** 把视频拨到第 s 秒，等它真的到了再往下画；3 秒没到也放行 */
 function seekVideo(v, s) {
   if (!(v instanceof HTMLVideoElement)) return;
@@ -88,7 +121,7 @@ async function paint(at) {
     // 有些画面效果自己会改时间（抽帧、卡顿），片子的时间要跟着走
     const s = look ? Math.max(0, Math.min(length() - .01, LOOKS[look].tm ? at : Era.time(look, at))) : at, mine = film.me === false ? null : me;
     kit.media = M;
-    await Promise.all(["avatar", "screen", "body", "talk"].map((n) => M[n] && seekVideo(M[n], s % (M[n].duration || 1))));
+    await Promise.all([seekClips(s), ...["avatar", "screen", "body", "talk"].map((n) => M[n] && seekVideo(M[n], s % (M[n].duration || 1)))]);
     drawFilm(kit, skinOf(film.skin, mine && meColors(mine)), film, s, mine);
     src = filmCanvas;
   } else {
@@ -165,6 +198,8 @@ function filePick(slot, name, accept, note) {
         audio = await c.decodeAudioData(await f.arrayBuffer());
         c.close();
         audioEl = new Audio(url);
+        ownAudio = true;
+        names.audio = f.name;
         toast(`声音 ${audio.duration.toFixed(1)} 秒，片子 ${length().toFixed(1)} 秒`);
       } else {
         M[slot] = await (f.type.startsWith("video") ? loadVideo(url) : needImage(url));
@@ -180,10 +215,11 @@ function filePick(slot, name, accept, note) {
   return field(name, h("div", {}, h("input", { type: "file", accept, "aria-label": name, onchange: pick }), note && h("div", { class: "code" }, names[slot] || note)));
 }
 
-const DATA_NAMES = { title: "标题", sub: "副标题", tag: "贴条", pre: "前半句", words: "滚动的词", a: "前/左", b: "后/右", lines: "每行一句", text: "环绕文字", inner: "缝里的话", to: "结果", from: "来源", unit: "单位", label: "标签", items: "条目", line: "说明", value: "百分比", top: "水面上", end: "结尾", center: "中心", turn: "拐点", back: "背面", front: "正面", note: "小字", who: "出处", pick: "选第几个", zoom: "推近倍数", button: "按钮", toast: "提示", name: "名字", done: "点完后", out: "混出来的", left: "左边", right: "右边" };
+const DATA_NAMES = { title: "标题", sub: "副标题", tag: "贴条", pre: "前半句", words: "滚动的词", a: "前/左", b: "后/右", lines: "每行一句", text: "环绕文字", inner: "缝里的话", to: "结果", from: "来源", unit: "单位", label: "标签", items: "条目", line: "说明", value: "百分比", top: "水面上", end: "结尾", center: "中心", turn: "拐点", back: "背面", front: "正面", note: "小字", who: "出处", pick: "选第几个", zoom: "推近倍数", button: "按钮", toast: "提示", name: "名字", clip: "立体片段", next: "下一幕", hit: "重点", post: "后半句", done: "点完后", out: "混出来的", left: "左边", right: "右边" };
 /** 按数据的样子自动生成输入框：字符串、数字、一行一条的列表、名称加数字的表 */
 function dataField(data, key) {
   const v = data[key], name = DATA_NAMES[key] || key;
+  if (key === "clip") return field(name, select({ value: v, options: CLIPS, onchange: (src) => { data[key] = src; touch(); } }));
   if (typeof v === "number") {
     // “选第几个”给人看的是从 1 数，存的是从 0 数
     const nth = key === "pick";
@@ -223,7 +259,7 @@ function sceneBox(s, i) {
   return h("div", { class: "sc" },
     h("header", {}, h("b", {}, String(i + 1)), select({ label: "动作", value: s.move, options: MOVE_OPTIONS, onchange: changeMove }),
       icon("看", "看这一段", () => { stop(); t = startsAt() + Math.min(1.8, sceneLength(s) * .6); show(); }), icon("↑", "上移", () => move(-1)), icon("↓", "下移", () => move(1)), icon("×", "删掉", remove)),
-    usesMove(s.layout) && knowBox(s, { swap: changeMove, open: film.scenes.length <= 4 }),
+    (usesMove(s.layout) || s.from) && knowBox(s, { swap: changeMove, open: film.scenes.length <= 4, bare: !usesMove(s.layout) }),
     field("版式", select({ value: s.layout || "full", options: LAYOUT_OPTIONS, onchange: (v) => { if (v === "full") delete s.layout; else s.layout = v; redo(); } })),
     h("div", { class: "code" }, `${LAYOUT[s.layout || "full"].desc}。用在：${LAYOUT[s.layout || "full"].fit}`),
     ["head-bar", "title-board"].includes(s.layout) && field("标题条", input({ value: s.head || "", placeholder: "这一段讲什么", oninput: (e) => { s.head = e.target.value; touch(); } })),
@@ -239,7 +275,7 @@ function sceneBox(s, i) {
 // ───── 库里的片单
 let films = [];
 const listFilms = async () => (films = (await readJson(HOSTED ? "data/films.json" : "api/films")) || []);
-function open(data, file) { stop(); film = fit(data); look = film.look; openedFrom = file; kit.store.clear(); t = Math.min(1.6, length() / 2); form(); touch(); }
+function open(data, file) { stop(); film = fit(data); look = film.look; openedFrom = file; kit.store.clear(); t = Math.min(1.6, length() / 2); form(); touch(); useVoice().then(form); }
 /** 存成 films/片名.json。从库里打开的片单，片名没改就覆盖原文件；否则另存，不会盖掉别的片单 */
 async function store() {
   const name = (film.title || "片单").replace(/[\/\\\x00-\x1f]/g, " ").trim().replace(/^\.+/, "").slice(0, 50) || "片单", file = `films/${name}.json`;
@@ -293,7 +329,8 @@ function scenesBox() {
   const list = film.scenes.map(sceneBox);
   sceneEls = list;
   const fold = (open) => button(open ? "认知全展开" : "全收起", () => { openAll(film.scenes, open); form(); });
-  return box(`片单 · ${film.scenes.length} 段`, checkEl, h("div", { class: "acts" }, fold(true), fold(false)), list, button("加一段", add));
+  const reset = async () => { if (!(await confirmBox("重置回默认片单？", `现在这 ${film.scenes.length} 段和改过的文案都会换回默认示范片，没存进库或下载的改动找不回来。素材和导出设置不动。`, "重置"))) return; open(await getDefault(), ""); toast("已换回默认片单"); };
+  return box(`片单 · ${film.scenes.length} 段`, checkEl, h("div", { class: "acts" }, fold(true), fold(false), button("重置回默认", reset)), list, button("加一段", add));
 }
 const exportBox = () => box("导出",
   field("清晰度", select({ value: px, options: [[720, "720p"], [1080, "1080p"], [2160, "4K"]], onchange: (v) => { px = +v; show(); } })),
@@ -415,6 +452,7 @@ await listFilms();
 if (Q.get("load") && !loaded) toast("没找到这份片单");
 form();
 await defaults;
+useVoice().then(form);
 t = Math.min(1.6, length() / 2);
 await show();
 /** 留给检查脚本（tools/check.mjs）和控制台用 */

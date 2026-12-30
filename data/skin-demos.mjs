@@ -52,6 +52,10 @@ export const SKIN_DEMOS = {
     { move: "chapter-card", dur: 2.8, data: { tag: "第 3 课", title: "天为什么是蓝的", sub: "五分钟讲明白" } },
     { move: "funnel", dur: 4, layout: "person-left", data: { from: "七种颜色的阳光", to: "蓝光散得最开" } },
     { move: "marker-sweep", dur: 3.8, data: { lines: ["波长越短", "*散射*越强", "所以天是*蓝*的"] } }] },
+  goldglass: { title: "拆一条参考片", scenes: [
+    { move: "url-type", dur: 4, data: { tag: "参考片", url: "先看它怎么做的" } },
+    { move: "screen-tags", dur: 4.4, layout: "corner-board", data: { stamp: "逐段拆", items: ["版式", "换场", "动作"] } },
+    { move: "loop-cards", dur: 4.6, trans: "to-corner-card", data: { items: ["抖动", "视差", "回弹", "遮罩", "变焦", "变速"] } }] },
   hud: { title: "做视频的飞轮", scenes: [
     { move: "letter-punch", dur: 3.4, data: { title: "飞轮", next: "越转越省力" } },
     { move: "loop-ring", dur: 4.6, layout: "head-bar", head: "一圈只做四件事", data: { items: ["拍", "发", "看数据", "改"], center: "越做越准" } },

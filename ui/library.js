@@ -3,7 +3,7 @@
 import { SKINS, loadFonts } from "../engine/skins.js";
 import { isMix, mixName } from "../engine/mix.js";
 import { MOVE } from "../engine/moves.js";
-import { $, h, btn, chip, row, select, check, copy, loadImage } from "./dom.js";
+import { $, h, btn, chip, row, select, check, copy, loadImage, toast, confirmBox } from "./dom.js";
 import { media, preview, setPaused, resetPreviews } from "./preview.js";
 import { loadMe, loadSkins, loadFilm, keepFilm, readJson } from "./store.js";
 import { FIRST, addText, briefText, styleText } from "./texts.js";
@@ -14,6 +14,8 @@ const json = (url) => fetch(url).then((r) => r.json());
 const [origins, atlas, acts, machine, shots, talk, mine, me, skins] = await Promise.all([
   readJson("data/origins.json").then((v) => v || {}), json("data/atlas.json"), json("data/moves.json"), json("data/machine.json"), json("data/shots.json"), json("data/talk.json"),
   readJson("data/mine.json").then((v) => v || []), loadMe(), loadSkins()]);
+// 本库自己从参考片拆出来的镜头配方和口播动效，排在最前面
+const own = (await readJson("data/know-mine.json")) || {}; shots.unshift(...(own.shots || [])); talk.unshift(...(own.talk || []));
 await Promise.all([
   loadImage(me.mascot).then((i) => (media.mascot = i)), loadFonts().catch(() => {}),
   loadImage("content/demo/avatar.jpg").then((i) => (media.avatar = i)), loadImage("content/demo/street.jpg").then((i) => (media.street = i))]);
@@ -179,7 +181,14 @@ function find(k, q) { tab = k; $("#q").value = q; history.replaceState(0, "", "#
 function drawTray() {
   const f = film.get(), el = $("#tray");
   el.hidden = !f.scenes.length;
-  el.replaceChildren(h("span", {}, `片单 ${f.scenes.length} 个动作：${f.scenes.map((s) => MOVE[s.move]?.zh).join("、")}`), h("a", { class: "btn main", href: "render.html?film=1" }, "去做片"), btn("清空", () => film.set({ scenes: [] })));
+  const names = f.scenes.map((s) => MOVE[s.move]?.zh).filter(Boolean), reset = async () => {
+    if (!(await confirmBox("重置回默认片单？", `现在片单里的 ${f.scenes.length} 个动作会换回默认示范片，自己加的和在做片页改过的文案找不回来。`, "重置"))) return;
+    const d = await readJson("content/example.json");
+    if (!d) return toast("默认片单没读到");
+    film.set(d);
+    toast("已换回默认片单");
+  };
+  el.replaceChildren(h("span", { title: names.join("、") }, `片单 ${f.scenes.length} 个动作：${names.slice(0, 6).join("、")}${names.length > 6 ? " 等" : ""}`), h("a", { class: "btn main", href: "render.html?film=1" }, "去做片"), btn("清空", () => film.set({ scenes: [] })), btn("重置回默认", reset));
 }
 
 // ───── 顶栏

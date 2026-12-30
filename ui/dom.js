@@ -23,6 +23,17 @@ export function toast(text, ms = 2000) {
   toastTimer = setTimeout(() => el.classList.remove("on"), ms);
 }
 
+/** 弹一个确认框：点确定给 true；点取消、按 Esc 给 false */
+export function confirmBox(title, text, ok = "确定") {
+  return new Promise((done) => {
+    const d = h("dialog", { class: "ask" }, h("b", {}, title), h("p", {}, text),
+      h("div", { class: "acts" }, h("button", { class: "btn", autofocus: true, onclick: () => d.close("no") }, "取消"), h("button", { class: "btn main", onclick: () => d.close("yes") }, ok)));
+    d.addEventListener("close", () => { d.remove(); done(d.returnValue === "yes"); });
+    document.body.append(d);
+    d.showModal();
+  });
+}
+
 /** 复制到剪贴板。window.lastCopy 留给检查脚本读 */
 export async function copy(text, done = "已复制") {
   window.lastCopy = text;

@@ -3,6 +3,13 @@ export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a
 export const E = { out: (p) => 1 - (1 - p) ** 3, in: (p) => p ** 3, io: (p) => (p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2), expo: (p) => (p >= 1 ? 1 : 1 - 2 ** (-10 * p)), back: (p) => p <= 0 ? 0 : 1 + 2.7 * (p - 1) ** 3 + 1.7 * (p - 1) ** 2, spring: (p) => (p >= 1 ? 1 : 1 - Math.exp(-6 * p) * Math.cos(11 * p)) };
 export const rnd = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 export const isCJK = (ch) => /[\u2e80-\uffef]/.test(ch);
+/** 库里能插进片单的立体片段（片单里写 data.clip）。只认这几条，别的路径不读 */
+export const CLIPS = [["content/clips/turnaround.mp4", "火柴人纸城"], ["content/clips/popup-book.mp4", "蜡笔立体书"], ["content/clips/warehouse.mp4", "实物连锁反应"], ["previews/my-one-take.mp4", "一镜到底穿梭"], ["previews/ev-fern-3d-crime-room.mp4", "三维现场"], ["previews/ev-machine-cutaway-3d.mp4", "机械剖视"], ["previews/ev-macbook-3d-showcase.mp4", "笔记本揭幕"]];
+const clips = new Map();
+/** 取一条立体片段的视频节点，第一次用时才开始读 */
+export function clipOf(src) { if (!CLIPS.some(([u]) => u === src)) return null; let v = clips.get(src); if (!v) { v = document.createElement("video"); v.muted = v.playsInline = v.loop = true; v.preload = "auto"; v.src = src; clips.set(src, v); } return v; }
+/** 这一段走到第 t 秒时，片段该放到哪：从 from 秒起播，放完倒着放回来，接缝不跳 */
+export const clipTime = (dur, t, from = 0) => { const d = Math.max(.1, dur - .05), u = Math.max(0, t - from) % (d * 2); return u > d ? d * 2 - u : u; };
 const mk = (w, h) => { const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
 /** 让画布能临时换色：k.tint 有值时，写进来的颜色先过一遍它（混搭和指纹用） */
 const patch = (c, k) => { if (c.sl) return; c.sl = 1; const P = CanvasRenderingContext2D.prototype; for (const n of ["fillStyle", "strokeStyle", "shadowColor"]) { const d = Object.getOwnPropertyDescriptor(P, n); Object.defineProperty(c, n, { configurable: true, get() { return d.get.call(this); }, set(v) { d.set.call(this, k.tint && typeof v === "string" ? k.tint(v) : v); } }); } for (const n of ["createLinearGradient", "createRadialGradient"]) c[n] = function (...a) { const g = P[n].apply(this, a), m = k.tint; if (m) { const f = g.addColorStop; g.addColorStop = (o, s) => f.call(g, o, m(s)); } return g; }; };
