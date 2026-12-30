@@ -119,8 +119,9 @@
 - `know`：这一段用到的镜头配方、口播动效、动效手法，写成 `{ "shots": ["编号"], "talk": ["编号"], "acts": ["中文名"] }`，排在动作自带的 `near` 前面。
 - `data.clip`：只有“线框亮起化成实景”“实景上贴手绘标注”两个动作用，写库里一条立体片段的路径（可选的在 `engine/kit.js` 的 `CLIPS`）。参考片里的三维段落用它代替。
 - 参考片里有、库里没有的手法，逆向补进来，四处都要落：画法写进 `engine/`（动作在 `moves-c.js`，换场在 `moves.js` 的 `tr(...)`，版式在 `layouts.js`，皮肤在 `skins.js` 加 `data/skins-info.mjs`），认知卡写进 `data/know-mine.json`（`shots` 镜头配方、`talk` 口播动效，编号以 `rv-` 开头，带 `how` 做法、`pits` 容易出错，以及对应的 `move`、`layout` 或 `skin`），新动作在 `data/move-know.json` 补一行，最后跑 `node tools/catalog.mjs`。只拆手法和节奏，不抄对方的文案、网址、人脸和栏目名。
-- 这样补进来的现成件：皮肤 `goldglass`（暗金玻璃）；版式 `talk-note`（口播＋角上玻璃小卡）、`wall-face`（两面素材墙夹着人）；换场 `blur-dip`（虚焦换场）、`to-corner-card`（收成角上小卡）；动作 `url-type`、`screen-tags`、`loop-cards`、`scribble-dice`。
+- 这样补进来的现成件：皮肤 `goldglass`（暗金玻璃）；版式 `talk-note`（口播＋角上玻璃小卡）、`wall-face`（两面素材墙夹着人）；换场 `blur-dip`（虚焦换场）、`to-corner-card`（收成角上小卡）、`frame-dock`（画框收放）、`scroll-whip`（顺着页面往下甩）；动作 `lib-tour`（四面墙巡礼）、`url-type`、`screen-tags`、`loop-cards`、`scribble-dice`。
 - 配音要贴近参考片：先量参考片（一口气往下说、每秒几个字、句间停多久、音高中位），再定 `tools/voice.py` 的 `--rate`、`--pitch`、`--lead`、`--gap`、`--tail`。默认值就是照这条参考片量的。
+- 换场要逐个切点定，不要整条片都用皮肤自带换场。照参考片拆时，在每个段落交界前后各抽几帧看清楚：同一版式连着讲写 `none`；满屏口播和带框版式之间、实景和看板之间用 `frame-dock`；章节卡出去用 `zoom-through`、进来用 `whip-pan`；页面换页面用 `scroll-whip` 或 `blur-dip`；录屏和口播之间用 `blur-dip`；其余硬切写 `none`。
 - `voice`：片单自带的配音，写 `content/` 下的一个 m4a 或 mp3，做片页打开时自动带上。`python3 tools/voice.py 片单.json content/demo/名字.m4a` 会逐句念字幕、按念完的时间改好每段秒数，并把这一项写进去。用户在做片页选了自己的声音就用用户的。
 - `head`：标题条文字，只有头像＋标题条、标题条＋看板两种版式用。
 - `cards`：浮卡文字，只有口播＋侧边浮卡用。

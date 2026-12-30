@@ -37,7 +37,7 @@ export const atlasText = (a) => a.kind === "machine"
   : `把画面做成 ${a.decade.replace("s", " 年代")}“${a.zh}”（${a.en}）的效果：${a.text} 保留原来的人物、动作和构图，只改成像质感。Visual style: ${a.en}, ${a.decade}.`;
 
 const ownText = (kind, s) => `【${kind}】${s.zh}（${s.id}）\n画面：${s.sum}\n适合：${s.use}\n时长：${s.dur}\n做法：${s.how}\n容易出错：${s.pits.join("；")}\n${s.move ? `现成白模：片单 JSON 写 "${MOVE_IS_TRANS.has(s.move) ? "trans" : "move"}": "${s.move}"\n` : ""}${s.layout ? `现成版式：片单 JSON 写 "layout": "${s.layout}"\n` : ""}${s.skin ? `现成皮肤：片单 JSON 写 "skin": "${s.skin}"\n` : ""}来源：本库自己从参考片拆出来的手法，可以商用；颜色、字体、文案用这条片自己的`;
-const MOVE_IS_TRANS = new Set(["blur-dip", "to-corner-card"]);
+const MOVE_IS_TRANS = new Set(["blur-dip", "to-corner-card", "frame-dock", "scroll-whip"]);
 export const shotText = (s) => s.mine ? ownText("镜头", s) : `【镜头】${s.zh}（${s.id}）\n画面：${s.sum}\n适合：${s.use}\n时长：${s.dur}\n能量：${s.energy}\n做法：先读 ${HOME}/${s.md}，参数表和“已知坑”照着来；参考代码在 ${HOME}/${s.demo}\n${s.move ? `现成白模：片单 JSON 写 "move": "${s.move}"，能直接套皮肤导出\n` : ""}颜色、字体、文案用这条片自己的，只拿镜头和节奏\n来源：video-shotcraft（Vincentwei1021，Apache-2.0）https://vincentwei1021.github.io/video-shotcraft/`;
 
 export const talkText = (s) => s.mine ? ownText("口播动效", s) : `【口播动效】${s.zh}（${s.id}）\n画面：${s.sum}\n适合：${s.use}\n要准备：${s.input.join("、")}\n时长：${s.dur}\n做法：先读 ${place(s.md)}，参数表和“已知坑”照着来；参考代码在 ${place(s.demo)}\n${s.move ? `相近的白模：片单 JSON 写 "${MOVE[s.move].trans ? "trans" : "move"}": "${s.move}"，能直接套皮肤导出\n` : ""}关键动作对到口播念出那个词的时刻；颜色、字体、文案用这条片自己的\n来源：video-talkcraft（Vincentwei1021）${s.page}\n许可：PolyForm Noncommercial 1.0.0，它的配方卡和代码只能非商用；客户片、带货片要用，先找作者授权`;

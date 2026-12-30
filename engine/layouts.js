@@ -20,6 +20,8 @@ export const LAYOUTS = [
   ["screen-face", "满屏录屏＋头像", "录屏铺满，圆头像压在右下角", "长一点的实操演示", "录屏", (R, k) => ({ screen: R, avatar: corner(R, k), noBoard: 1 })],
 ].map(([slug, zh, desc, fit, cat, at]) => ({ slug, zh, desc, fit, cat, at }));
 export const LAYOUT = Object.fromEntries(LAYOUTS.map((l) => [l.slug, l]));
+/** 一段画面里各块的位置，换场“画框收放”用它知道该往哪个框里收、从哪个框里放 */
+export const rectsOf = (k, x) => { const L = LAYOUT[x?.layout]; if (!L || x.layout === "full") return {}; const P = L.at(room(k), k); return { face: P.face, board: P.board, screen: P.screen, talk: P.talk }; };
 export const usesMove = (slug) => !LAYOUT[slug || "full"]?.at({ x: 0, y: 0, w: 100, h: 100 }, { W: 100, H: 100 }).noBoard;
 /** 版式的可用区域：给顶栏和字幕让位 */
 const room = (k) => { const x = k.port ? 56 : 50, y = (k.port ? 190 : 50) + (k.head || 0), b = k.cap ? (k.port ? 440 : 158) : k.port ? 180 : 50; return { x, y, w: k.W - x * 2, h: k.H - y - b }; };

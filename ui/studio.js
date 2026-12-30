@@ -1,6 +1,6 @@
 // 做片页（render.html）的入口：左边预览，右边改片单，最后在浏览器里编码成 MP4。
 // 两种模式：film 动作片单；video 整段视频换年代。
-import { Kit, CLIPS, clipOf, clipTime } from "../engine/kit.js";
+import { Kit, CLIPS, clipOf, clipTime, picsReady } from "../engine/kit.js";
 import { SKINS, loadFonts } from "../engine/skins.js";
 import { MOVES, MOVE, drawFilm, filmLength } from "../engine/moves.js";
 import { demoOf } from "../data/skin-demos.mjs";
@@ -77,6 +77,8 @@ const loadVideo = (url) => new Promise((done, fail) => {
 const defaults = Promise.all([loadFonts(), loadVideo("content/demo/avatar.mp4").then((v) => (M.avatar = v)), needImage("content/demo/street.jpg").then((v) => (M.street = v)), loadVideo("content/demo/street.mp4").then((v) => (M.footage = v))]);
 /** 这一刻在场的段落（换场时前后两段都算）用到的立体片段，拨到对应的那一格 */
 async function seekClips(s) {
+  for (const x of film.scenes) MOVE[x.move]?.warm?.();
+  await picsReady();
   let a = 0;
   for (const x of film.scenes) {
     const m = MOVE[x.move], b = a + sceneLength(x), v = usesMove(x.layout) && s > a - .5 && s < b + .5 && clipOf({ ...m.data, ...x.data }.clip);

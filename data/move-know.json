@@ -83,5 +83,7 @@
 "url-type": {"shots": ["rv-addr-bar-follow-type", "glass-pill-dictation-typing"], "talk": ["cursor-locked-zoom", "typewriter-reveal"], "acts": ["打字机效果"]},
 "screen-tags": {"shots": ["rv-screen-numbered-tags", "scanline-annotate-focus"], "talk": ["callout-line-label", "numbered-step-stack"], "acts": []},
 "loop-cards": {"shots": ["rv-loop-card-cluster", "quad-split-parallel-scenes"], "talk": ["media-pop-in", "parallel-items-with-host"], "acts": ["弹性入场", "视差", "故障效果"]},
-"scribble-dice": {"shots": ["drone-dive-landing"], "talk": ["rv-scribble-then-dice", "scribble-annotation"], "acts": ["插入镜头", "弹性入场"]}
+"scribble-dice": {"shots": ["drone-dive-landing"], "talk": ["rv-scribble-then-dice", "scribble-annotation"], "acts": ["插入镜头", "弹性入场"]},
+"lib-tour": {"shots": ["rv-lib-wall-tour", "deck-deal-flyin", "multiplane"], "talk": ["rv-host-between-walls"], "acts": ["视差"]},
+"term-list": {"shots": ["list-reveal", "title-demote-to-label"], "talk": ["info-term-card", "line-by-line-slide"], "acts": []}
 }
