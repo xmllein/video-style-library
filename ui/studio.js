@@ -45,7 +45,7 @@ let t = 0, playing = false, busy = false;
 
 // ───── 素材：都留在本机浏览器里，不上传
 const M = { exact: true, avatar: null, screen: null, body: null, street: null, footage: null, talk: null, mascot: await loadImage(me.mascot) }, names = {};
-let audio = null, audioEl = null, ownAudio = false;
+let audio = null, audioEl = null, ownAudio = false, barWas = null;
 /** 片单自带的配音（film.voice，只认 content/ 下的文件）。用户自己选了声音就不动；片单没带就清掉上一份自带的 */
 async function useVoice() {
   if (ownAudio) return;
@@ -309,6 +309,7 @@ function lookBox() {
   return box("外观",
     isFilm && field("皮肤", select({ value: film.skin, options: skinOptions, onchange: (v) => { film.skin = v; kit.store.clear(); touch(); } })),
     field("画面效果", select({ value: look, options: LOOK_OPTIONS, onchange: (v) => { look = film.look = v; keep(); show(); } })),
+    isFilm && field("分栏进度条", h("span", { class: "check" }, h("input", { type: "checkbox", checked: !!film.bar, "aria-label": "分栏进度条", onchange: (e) => { if (e.target.checked) film.bar = barWas || { label: "", from: 0 }; else { barWas = film.bar; delete film.bar; } touch(); form(); } }), "顶上一排章节格，讲到哪格亮哪格"), film.bar && input({ value: film.bar.label || "", placeholder: "左边的栏目名，可不填", "aria-label": "栏目名", oninput: (e) => { film.bar = { ...(film.bar === true ? {} : film.bar), label: e.target.value }; touch(); } })),
     isFilm && field("片名", input({ value: film.title || "", placeholder: "用作文件名", oninput: (e) => { film.title = e.target.value; keep(); } })),
     field("画幅", select({ value: film.ratio, options: [["16:9", "横 16:9"], ["9:16", "竖 9:16"], ["1:1", "方 1:1"], ["4:5", "竖 4:5"]], onchange: (v) => { film.ratio = v; touch(); } })),
     isFilm && field("我的指纹", fingerprint));

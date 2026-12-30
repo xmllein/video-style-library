@@ -122,6 +122,7 @@
 - 这样补进来的现成件：皮肤 `goldglass`（暗金玻璃）；版式 `talk-note`（口播＋角上玻璃小卡）、`wall-face`（两面素材墙夹着人）；换场 `blur-dip`（虚焦换场）、`to-corner-card`（收成角上小卡）、`frame-dock`（画框收放）、`scroll-whip`（顺着页面往下甩）；动作 `lib-tour`（四面墙巡礼）、`url-type`、`screen-tags`、`loop-cards`、`scribble-dice`。
 - 配音要贴近参考片：先量参考片（一口气往下说、每秒几个字、句间停多久、音高中位），再定 `tools/voice.py` 的 `--rate`、`--pitch`、`--lead`、`--gap`、`--tail`。默认值就是照这条参考片量的。
 - 换场要逐个切点定，不要整条片都用皮肤自带换场。照参考片拆时，在每个段落交界前后各抽几帧看清楚：同一版式连着讲写 `none`；满屏口播和带框版式之间、实景和看板之间用 `frame-dock`；章节卡出去用 `zoom-through`、进来用 `whip-pan`；页面换页面用 `scroll-whip` 或 `blur-dip`；录屏和口播之间用 `blur-dip`；其余硬切写 `none`。
+- `bar`：顶上的分栏进度条，写 `true` 或 `{ "label": "// 栏目名", "from": 24.5 }`。按每段的 `part` 分格，讲到哪一格那一格从左往右填满；`from` 是从第几秒起才出现（开头满屏口播时先不挂），右边带录制红点和时间码，不要就加 `"rec": false`。
 - `voice`：片单自带的配音，写 `content/` 下的一个 m4a 或 mp3，做片页打开时自动带上。`python3 tools/voice.py 片单.json content/demo/名字.m4a` 会逐句念字幕、按念完的时间改好每段秒数，并把这一项写进去。用户在做片页选了自己的声音就用用户的。
 - `head`：标题条文字，只有头像＋标题条、标题条＋看板两种版式用。
 - `cards`：浮卡文字，只有口播＋侧边浮卡用。

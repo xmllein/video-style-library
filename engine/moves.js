@@ -1,7 +1,7 @@
 // 动作库：只写位置、时间、节奏。颜色、字体、质感全部交给皮肤 s（skins.js）。
 // draw(k, s, t, D, d)：k 画布工具，s 皮肤，t 当前秒，D 文案数据，d 本动作总时长。A 是可用区域，已避开字幕。
 import { clamp, lerp, seg, E, rnd } from "./kit.js";
-import { MOCK_FOCUS } from "./skins.js"; import more from "./moves-b.js"; import shots from "./moves-c.js"; import { LAYOUT, drawLayout, rectsOf } from "./layouts.js"; import { drawMe, headRoom, parts } from "./me.js";
+import { MOCK_FOCUS } from "./skins.js"; import more from "./moves-b.js"; import shots from "./moves-c.js"; import { LAYOUT, drawLayout, rectsOf } from "./layouts.js"; import { drawMe, headRoom, parts, drawTabs, tabsRoom } from "./me.js";
 export const MOVES = [];
 const add = (slug, zh, cat, rel, type, dur, desc, beat, say, data, draw, x = {}) => MOVES.push({ slug, zh, cat, rel: rel.split(" "), type: type.split(" "), dur, desc, beat, say, data, draw, added: "2026-12-28", ...x });
 export const area = (k) => { if (k.sub) { const m = 60; return { x: m, y: m, w: k.W - m * 2, h: k.H - m * 2, cx: k.W / 2, cy: k.H / 2 }; } const b = k.cap ? (k.port ? 450 : 170) : (k.port ? 170 : 80), x = k.port ? 70 : 90, y = (k.port ? 170 : 80) + (k.head || 0), w = k.W - x * 2, h = k.H - y - b; return { x, y, w, h, cx: k.W / 2, cy: y + h / 2 }; };
@@ -99,12 +99,12 @@ export const lenOf = (x) => x.dur || MOVE[x.move].dur;
 export const filmLength = (f) => f.scenes.reduce((a, x) => a + lenOf(x), 0);
 /** me：我的指纹（me.js），不传就不画 */
 export function drawFilm(k, s, f, t, me) {
-  k.use(s); k.head = headRoom(k, me); k.begin(t); k.data = f; let a = 0; const at = f.scenes.map((x) => ({ x, a, b: (a += lenOf(x)) })), i = Math.max(0, at.findIndex((o) => t < o.b)), cur = t >= a ? at.length - 1 : i, cut = (x) => (x.trans === "none" ? null : MOVE[x.trans || "skin-wipe"]);
+  k.use(s); k.head = Math.max(headRoom(k, me), tabsRoom(k, f)); k.begin(t); k.data = f; let a = 0; const at = f.scenes.map((x) => ({ x, a, b: (a += lenOf(x)) })), i = Math.max(0, at.findIndex((o) => t < o.b)), cur = t >= a ? at.length - 1 : i, cut = (x) => (x.trans === "none" ? null : MOVE[x.trans || "skin-wipe"]);
   const scene = (j, tt) => () => { const { x, a, b } = at[j], u = Math.max(0, tt - a), m = MOVE[x.move], D = { ...m.data, ...x.data }, cs = x.captions || (x.caption ? [x.caption] : []); k.cap = cs.length > 0; k.t = quant(s, u); s.bg(k);
     if (x.layout && x.layout !== "full" && LAYOUT[x.layout]) { const p = at[j - 1]?.x; drawLayout(k, s, x, k.t, (q) => { q.use(s); q.data = f; q.begin(tt); q.t = k.t; s.bg(q); m.draw(q, s, q.t, D, b - a); }, p && p.layout === x.layout && x.trans === "none"); } else m.draw(k, s, k.t, D, b - a);
     if (cs.length && !k.mute) { const L = cs.reduce((n, c) => n + [...c].length + 2, 0); let e = 0; for (const c of cs) { const w = ([...c].length + 2) / L * (b - a); if (u < e + w || c === cs[cs.length - 1]) { s.caption(k, c); break; } e += w; } } };
   const T = .9, j = [cur, cur + 1].find((j) => j > 0 && j < at.length && cut(at[j].x) && Math.abs(t - at[j].a) < T / 2); if (j) { k.tr = { from: rectsOf(k, at[j - 1].x), to: rectsOf(k, at[j].x) }; cut(at[j].x).draw(k, s, (t - at[j].a) / T + .5, scene(j - 1, Math.min(t, at[j].a - .001)), scene(j, t)); k.t = quant(s, t); } else scene(cur, t)();
-  s.over(k); drawMe(k, s, me, parts(f, lenOf), t, a);
+  s.over(k); if (f.bar) drawTabs(k, s, f, parts(f, lenOf), t); drawMe(k, s, f.bar && me ? { ...me, bar: false, brand: "", timer: false } : me, parts(f, lenOf), t, a);
 }
 /** 每套皮肤的示范片：片名 → 录屏讲解 → 金句，内容一样，只换皮 */
 export const DEMO = { scenes: [{ move: "title-rise", dur: 2.4 }, { move: "talk-screen", dur: 5.6, captions: ["先写一句话", "等它把画面画出来", "挑一张最顺眼的"] }, { move: "strike-rewrite", dur: 3, data: { a: "一条一条做", b: "一次做成库" } }] };
