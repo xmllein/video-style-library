@@ -129,6 +129,8 @@
 - 配 `talk-over` 的小件还有：`num-coins`（两枚数字牌绕到人两边）、`term-pills`（术语小牌）、`say-big`（左下角一句话越说越大）、`pic-stack`（缩略图越叠越高，带“积累 +N”）、`comment-box`（评论框）。
 - 放在看板里的：`prompt-copy`（示范卡旁边点“复制提示词”）、`reskin`（同一副骨架轮流换皮肤，`skins` 每项写“名字|底色|条色|点缀|线色|字色”）、`twin-up`（两张页面卡并排各升一个箭头）。`number-burst` 写 `back: 1` 会把录屏压暗垫在数字后面。
 - `style-breed`（几张风格卡两两连线生出新卡）、`doc-cross`（文档滑进来被打叉，`at` 写第几秒滑入）。`quote-card` 写 `paper: 1` 换成米色纸。
+- `config-pop`（推近到按钮、底下弹出一段配置）接 `paste-agent`（配置小牌飞进 AI 侧栏）；`stamp-mine`（新风格卡盖上自己的配色和形象，卡里刷出来的是口播人像）。
+- `wire-to-real`、`real-stickers` 的 `clip` 除了视频，也可以写 `content/stills/` 下的 jpg 静图，靠慢推动起来；再写 `clip2` 和 `at2`（第几秒）会在中途化到第二张。现有四张：house、room、cinema、painter。
 - 要把东西垫到人身后，得有抠好的人像：`content/demo/avatar-cut.webm` 是示范人物的透明底版本，用 `python tools/cutout.py 原视频 输出.webm` 生成。`core-title` 有它就把墙画在人身后，没有就在人周围留空。
 - 画在看板小卡里的有 `like-save`（点赞收藏轮流按下）、`short-path`（弯路拉直）、`iso-frame`（立体线框一层层搭起来）。动作带 `label` 时，暗金玻璃皮肤的看板顶上那行小字会换成它；片单的段里也可以直接写 `label`。
 - `bar`：顶上的分栏进度条，写 `true` 或 `{ "label": "// 栏目名", "from": 24.5 }`。按每段的 `part` 分格，讲到哪一格那一格从左往右填满；`from` 是从第几秒起才出现（开头满屏口播时先不挂），右边带录制红点和时间码，不要就加 `"rec": false`。

@@ -6,9 +6,9 @@ export const isCJK = (ch) => /[\u2e80-\uffef]/.test(ch);
 /** 库里能插进片单的立体片段（片单里写 data.clip）。只认这几条，别的路径不读 */
 export const CLIPS = [["content/clips/turnaround.mp4", "火柴人纸城"], ["content/clips/popup-book.mp4", "蜡笔立体书"], ["content/clips/warehouse.mp4", "实物连锁反应"], ["previews/my-one-take.mp4", "一镜到底穿梭"], ["previews/ev-fern-3d-crime-room.mp4", "三维现场"], ["previews/ev-machine-cutaway-3d.mp4", "机械剖视"], ["previews/ev-macbook-3d-showcase.mp4", "笔记本揭幕"]];
 const clips = new Map();
-/** 库里自己的封面图（previews 下的 jpg），第一次用时才读；picsReady 等手上这些都读完，导出前调一次 */
+/** 库里自己的封面图（previews 下的 jpg）和实景静图（content/stills 下的 jpg），第一次用时才读；picsReady 等手上这些都读完，导出前调一次 */
 const pics = new Map();
-export function picOf(src) { if (!/^previews\/[\w\-\/]+\.jpg$/.test(src)) return null; let p = pics.get(src); if (!p) { const img = new Image(); p = { img, done: new Promise((ok) => { img.onload = img.onerror = ok; }) }; img.src = src; pics.set(src, p); } return p.img.complete && p.img.naturalWidth ? p.img : null; }
+export function picOf(src) { if (!/^(previews|content\/stills)\/[\w\-\/]+\.jpg$/.test(src)) return null; let p = pics.get(src); if (!p) { const img = new Image(); p = { img, done: new Promise((ok) => { img.onload = img.onerror = ok; }) }; img.src = src; pics.set(src, p); } return p.img.complete && p.img.naturalWidth ? p.img : null; }
 export const picsReady = () => Promise.all([...pics.values()].map((p) => p.done));
 /** 取一条立体片段的视频节点，第一次用时才开始读 */
 export function clipOf(src) { if (!CLIPS.some(([u]) => u === src)) return null; let v = clips.get(src); if (!v) { v = document.createElement("video"); v.muted = v.playsInline = v.loop = true; v.preload = "auto"; v.src = src; clips.set(src, v); } return v; }

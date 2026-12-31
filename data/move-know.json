@@ -108,5 +108,8 @@
 "reskin": {"shots": ["exploded-view", "rv-reskin-skeleton"], "talk": ["split-compare-slider", "gooey-morph"], "acts": ["划像转场", "换肤"]},
 "say-big": {"shots": [], "talk": ["keyword-pop-highlight", "rv-chapter-breather"], "acts": ["文字缩放", "交错动画"]},
 "style-breed": {"shots": ["rv-cards-breed-by-pairs", "hit-counter"], "talk": ["number-counter", "media-pop-in"], "acts": ["路径生长", "数字递增", "交错动画"]},
-"doc-cross": {"shots": ["rv-doc-crossed-out"], "talk": ["split-compare-slider"], "acts": ["滑入", "描边生长"]}
+"doc-cross": {"shots": ["rv-doc-crossed-out"], "talk": ["split-compare-slider"], "acts": ["滑入", "描边生长"]},
+"config-pop": {"shots": ["rv-config-popover"], "talk": ["crash-zoom-punch", "corner-bracket-frame", "typewriter-reveal"], "acts": ["推近", "打字机"]},
+"paste-agent": {"shots": ["rv-config-popover"], "talk": ["cursor-actor-demo", "chat-message-flow"], "acts": ["光标演示", "路径动画"]},
+"stamp-mine": {"shots": ["segmented-thumb-hero", "rv-stamp-own-mark"], "talk": ["ui-prop-theater", "logo-enter"], "acts": ["划像转场", "滑杆", "放大聚焦"]}
 }
