@@ -131,6 +131,7 @@
 - `style-breed`（几张风格卡两两连线生出新卡）、`doc-cross`（文档滑进来被打叉，`at` 写第几秒滑入）。`quote-card` 写 `paper: 1` 换成米色纸。
 - `config-pop`（推近到按钮、底下弹出一段配置）接 `paste-agent`（配置小牌飞进 AI 侧栏）；`stamp-mine`（新风格卡盖上自己的配色和形象，卡里刷出来的是口播人像）。
 - `scribble-dice`、`stairs` 也能写 `clip`（`content/stills/` 下的 jpg），在满屏版式下把实景垫在最底、压暗。现有六张：house、room、cinema、painter、desk、empty。
+- 实景也可以是会动的片段：`content/clips/` 下的 house、cinema、desk、painter、robot 五条 mp4（各 10 秒，静图交给视频模型做成固定机位的小动作，去掉声音后入库）。`wire-to-real`、`real-stickers`、`scribble-dice`、`stairs`、`spot-sweep` 的 `clip` 都能写；`clip2`、`clip3` 仍然只认静图。新片段要先登记进 `engine/kit.js` 的 `CLIPS` 才会读。白模皮肤不放片段。
 - `reskin` 的皮肤可以写成 `名字|previews/xxx.jpg`，刷上去的就是那张真实画面。
 - `side-chat` 的 `card: {pic, name, sub}` 会让左边录屏推近并浮出一张示范卡，侧栏结尾带同一张缩略图。
 - `wire-to-real` 写 `wire: 0` 就不画线框，直接进实景，`at` 是第几秒开始立牌。`count-up` 写 `back: 1` 用压暗的录屏垫底。

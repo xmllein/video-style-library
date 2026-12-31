@@ -4,7 +4,7 @@ export const E = { out: (p) => 1 - (1 - p) ** 3, in: (p) => p ** 3, io: (p) => (
 export const rnd = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 export const isCJK = (ch) => /[\u2e80-\uffef]/.test(ch);
 /** 库里能插进片单的立体片段（片单里写 data.clip）。只认这几条，别的路径不读 */
-export const CLIPS = [["content/clips/turnaround.mp4", "火柴人纸城"], ["content/clips/popup-book.mp4", "蜡笔立体书"], ["content/clips/warehouse.mp4", "实物连锁反应"], ["previews/my-one-take.mp4", "一镜到底穿梭"], ["previews/ev-fern-3d-crime-room.mp4", "三维现场"], ["previews/ev-machine-cutaway-3d.mp4", "机械剖视"], ["previews/ev-macbook-3d-showcase.mp4", "笔记本揭幕"]];
+export const CLIPS = [["content/clips/turnaround.mp4", "火柴人纸城"], ["content/clips/popup-book.mp4", "蜡笔立体书"], ["content/clips/warehouse.mp4", "实物连锁反应"], ["content/clips/house.mp4", "积木工地"], ["content/clips/cinema.mp4", "积木放映室"], ["content/clips/desk.mp4", "积木书桌"], ["content/clips/painter.mp4", "积木画室"], ["content/clips/robot.mp4", "暗房小机器人"], ["previews/my-one-take.mp4", "一镜到底穿梭"], ["previews/ev-fern-3d-crime-room.mp4", "三维现场"], ["previews/ev-machine-cutaway-3d.mp4", "机械剖视"], ["previews/ev-macbook-3d-showcase.mp4", "笔记本揭幕"]];
 const clips = new Map();
 /** 库里自己的封面图（previews 下的 jpg）和实景静图（content/stills 下的 jpg），第一次用时才读；picsReady 等手上这些都读完，导出前调一次 */
 const pics = new Map();
