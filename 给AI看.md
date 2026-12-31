@@ -125,6 +125,10 @@
 - 贴着口播走的东西用版式 `talk-over`（口播＋满屏叠加）：动作不带底色、直接画在人上面。动作可以带一个 `stage(t, D, d)`，返回 `{ shrink, edge }` 让人像缩到中间、镶上边。现成的有 `fav-swarm`（收藏卡围上来）、`fav-pile`（收藏卡叠成两摞）、`core-title`（底牌标题压在左下）。
 - 中段补的白模：`day-shortcut`（慢进度条＋捷径弧线）、`feed-tracks`（素材铺成格、喂给 AI、两条路比快慢）、`pic-grid`（只要那面格子）、`pic-columns`（缩略图在人两边叠成列，配 `talk-over`）、`tone-swatch`（从图里取色卡定调）。`core-title` 写 `wall: 0` 就不出素材墙，只压标题。
 - `side-loops`（循环小卡挂在人两边）配 `talk-over` 用。做片页不选录屏时，默认用 `content/demo/screen.mp4`：库里“视频风格”那一页来回滚动的录屏，库的页面变了可以重新截一张长图再生成。
+- 换章用 `part-card`（素材墙前弹一张彩色大卡，`data` 写 `no`、`of`、`word`、`color`），三章只换颜色和序号。
+- 配 `talk-over` 的小件还有：`num-coins`（两枚数字牌绕到人两边）、`term-pills`（术语小牌）、`say-big`（左下角一句话越说越大）、`pic-stack`（缩略图越叠越高，带“积累 +N”）、`comment-box`（评论框）。
+- 放在看板里的：`prompt-copy`（示范卡旁边点“复制提示词”）、`reskin`（同一副骨架轮流换皮肤，`skins` 每项写“名字|底色|条色|点缀|线色|字色”）、`twin-up`（两张页面卡并排各升一个箭头）。`number-burst` 写 `back: 1` 会把录屏压暗垫在数字后面。
+- `style-breed`（几张风格卡两两连线生出新卡）、`doc-cross`（文档滑进来被打叉，`at` 写第几秒滑入）。`quote-card` 写 `paper: 1` 换成米色纸。
 - 要把东西垫到人身后，得有抠好的人像：`content/demo/avatar-cut.webm` 是示范人物的透明底版本，用 `python tools/cutout.py 原视频 输出.webm` 生成。`core-title` 有它就把墙画在人身后，没有就在人周围留空。
 - 画在看板小卡里的有 `like-save`（点赞收藏轮流按下）、`short-path`（弯路拉直）、`iso-frame`（立体线框一层层搭起来）。动作带 `label` 时，暗金玻璃皮肤的看板顶上那行小字会换成它；片单的段里也可以直接写 `label`。
 - `bar`：顶上的分栏进度条，写 `true` 或 `{ "label": "// 栏目名", "from": 24.5 }`。按每段的 `part` 分格，讲到哪一格那一格从左往右填满；`from` 是从第几秒起才出现（开头满屏口播时先不挂），右边带录制红点和时间码，不要就加 `"rec": false`。

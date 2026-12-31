@@ -97,5 +97,16 @@
 "pic-columns": {"shots": ["rv-thumbs-beside-host", "rv-fav-cards"], "talk": ["rv-host-between-walls"], "acts": []},
 "tone-swatch": {"shots": ["rv-tone-swatch"], "talk": ["info-card-assemble"], "acts": []},
 "pic-grid": {"shots": ["rv-feed-then-two-tracks", "deck-deal-flyin"], "talk": [], "acts": []},
-"side-loops": {"shots": ["rv-loop-card-cluster", "quad-split-parallel-scenes"], "talk": ["media-pop-in", "parallel-items-with-host"], "acts": ["弹性入场", "视差", "故障效果"]}
+"side-loops": {"shots": ["rv-loop-card-cluster", "quad-split-parallel-scenes"], "talk": ["media-pop-in", "parallel-items-with-host"], "acts": ["弹性入场", "视差", "故障效果"]},
+"part-card": {"shots": ["rv-part-card-on-wall", "whip-pan"], "talk": ["chapter-title-card", "color-slam-beat-card"], "acts": ["章节卡", "动态模糊", "打字机"]},
+"num-coins": {"shots": ["rv-coins-orbit-host"], "talk": ["keyword-pop-highlight"], "acts": ["路径动画", "弹跳"]},
+"term-pills": {"shots": [], "talk": ["rv-term-pills-around-host", "keyword-pop-highlight"], "acts": ["交错动画", "弹跳"]},
+"prompt-copy": {"shots": ["spotlight-hero-card", "rv-prompt-copy-panel"], "talk": ["cursor-actor-demo", "typewriter-reveal"], "acts": ["光标演示", "打字机"]},
+"pic-stack": {"shots": ["card-stack", "hit-counter"], "talk": ["media-pop-in", "number-counter"], "acts": ["堆叠卡片", "数字递增"]},
+"comment-box": {"shots": [], "talk": ["rv-comment-box-beside-host", "chat-message-flow"], "acts": ["交错动画", "打字机"]},
+"twin-up": {"shots": ["versus-slam"], "talk": ["split-60-40-story", "converging-arrows"], "acts": ["分屏", "箭头生长"]},
+"reskin": {"shots": ["exploded-view", "rv-reskin-skeleton"], "talk": ["split-compare-slider", "gooey-morph"], "acts": ["划像转场", "换肤"]},
+"say-big": {"shots": [], "talk": ["keyword-pop-highlight", "rv-chapter-breather"], "acts": ["文字缩放", "交错动画"]},
+"style-breed": {"shots": ["rv-cards-breed-by-pairs", "hit-counter"], "talk": ["number-counter", "media-pop-in"], "acts": ["路径生长", "数字递增", "交错动画"]},
+"doc-cross": {"shots": ["rv-doc-crossed-out"], "talk": ["split-compare-slider"], "acts": ["滑入", "描边生长"]}
 }
