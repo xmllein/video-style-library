@@ -133,6 +133,10 @@
 - `scribble-dice`、`stairs` 也能写 `clip`（`content/stills/` 下的 jpg），在满屏版式下把实景垫在最底、压暗。现有六张：house、room、cinema、painter、desk、empty。
 - `reskin` 的皮肤可以写成 `名字|previews/xxx.jpg`，刷上去的就是那张真实画面。
 - `side-chat` 的 `card: {pic, name, sub}` 会让左边录屏推近并浮出一张示范卡，侧栏结尾带同一张缩略图。
+- `wire-to-real` 写 `wire: 0` 就不画线框，直接进实景，`at` 是第几秒开始立牌。`count-up` 写 `back: 1` 用压暗的录屏垫底。
+- `demo-prompts`（一排示例卡，底下配好提示词）：`items` 写成 `名字|提示词`，最多三张。
+- `orig-grid`（浅色的原版网格，角上标出语言）：`items` 写成 `外文名|注音`，最多九张；`tags` 是先后盖上的两枚语言牌。
+- `repo-page`（开源仓库页面，名字打出来，示例卡铺开）：介绍一个开源项目时用，`owner`、`name` 写仓库路径，`items` 是示例小卡的名字（最多八张）。不要写真实作者的账号名。
 - `year-rail`（年份一路滚，底下的时间轴跟着走）：讲“多少年历史”时用，`from`、`to` 写起止年份，`sum` 是停住时弹的总结，`back: 1` 用录屏垫底。
 - `pic-float`（几张小图飘到人两边）：一两秒的口播过渡，配“口播＋满屏叠加”版式。
 - `screen-notes`（录屏一路往下滚，角上的小牌跟着话换）：长段录屏讲解用，配“角落头像”版式；`notes` 一句话一枚小牌，`zoom: [2, 4]` 表示第 3、4 枚期间镜头推近。
