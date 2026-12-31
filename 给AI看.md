@@ -122,6 +122,11 @@
 - 这样补进来的现成件：皮肤 `goldglass`（暗金玻璃）；版式 `talk-note`（口播＋角上玻璃小卡）、`wall-face`（两面素材墙夹着人）；换场 `blur-dip`（虚焦换场）、`to-corner-card`（收成角上小卡）、`frame-dock`（画框收放）、`scroll-whip`（顺着页面往下甩）；动作 `lib-tour`（四面墙巡礼）、`url-type`、`screen-tags`、`loop-cards`、`scribble-dice`。
 - 配音要贴近参考片：先量参考片（一口气往下说、每秒几个字、句间停多久、音高中位），再定 `tools/voice.py` 的 `--rate`、`--pitch`、`--lead`、`--gap`、`--tail`。默认值就是照这条参考片量的。
 - 换场要逐个切点定，不要整条片都用皮肤自带换场。照参考片拆时，在每个段落交界前后各抽几帧看清楚：同一版式连着讲写 `none`；满屏口播和带框版式之间、实景和看板之间用 `frame-dock`；章节卡出去用 `zoom-through`、进来用 `whip-pan`；页面换页面用 `scroll-whip` 或 `blur-dip`；录屏和口播之间用 `blur-dip`；其余硬切写 `none`。
+- 贴着口播走的东西用版式 `talk-over`（口播＋满屏叠加）：动作不带底色、直接画在人上面。动作可以带一个 `stage(t, D, d)`，返回 `{ shrink, edge }` 让人像缩到中间、镶上边。现成的有 `fav-swarm`（收藏卡围上来）、`fav-pile`（收藏卡叠成两摞）、`core-title`（底牌标题压在左下）。
+- 中段补的白模：`day-shortcut`（慢进度条＋捷径弧线）、`feed-tracks`（素材铺成格、喂给 AI、两条路比快慢）、`pic-grid`（只要那面格子）、`pic-columns`（缩略图在人两边叠成列，配 `talk-over`）、`tone-swatch`（从图里取色卡定调）。`core-title` 写 `wall: 0` 就不出素材墙，只压标题。
+- `side-loops`（循环小卡挂在人两边）配 `talk-over` 用。做片页不选录屏时，默认用 `content/demo/screen.mp4`：库里“视频风格”那一页来回滚动的录屏，库的页面变了可以重新截一张长图再生成。
+- 要把东西垫到人身后，得有抠好的人像：`content/demo/avatar-cut.webm` 是示范人物的透明底版本，用 `python tools/cutout.py 原视频 输出.webm` 生成。`core-title` 有它就把墙画在人身后，没有就在人周围留空。
+- 画在看板小卡里的有 `like-save`（点赞收藏轮流按下）、`short-path`（弯路拉直）、`iso-frame`（立体线框一层层搭起来）。动作带 `label` 时，暗金玻璃皮肤的看板顶上那行小字会换成它；片单的段里也可以直接写 `label`。
 - `bar`：顶上的分栏进度条，写 `true` 或 `{ "label": "// 栏目名", "from": 24.5 }`。按每段的 `part` 分格，讲到哪一格那一格从左往右填满；`from` 是从第几秒起才出现（开头满屏口播时先不挂），右边带录制红点和时间码，不要就加 `"rec": false`。
 - `voice`：片单自带的配音，写 `content/` 下的一个 m4a 或 mp3，做片页打开时自动带上。`python3 tools/voice.py 片单.json content/demo/名字.m4a` 会逐句念字幕、按念完的时间改好每段秒数，并把这一项写进去。用户在做片页选了自己的声音就用用户的。
 - `head`：标题条文字，只有头像＋标题条、标题条＋看板两种版式用。

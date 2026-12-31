@@ -44,7 +44,7 @@ let mode = Q.has("era") ? "video" : "film", look = LOOKS[Q.get("era")] ? Q.get("
 let t = 0, playing = false, busy = false;
 
 // ───── 素材：都留在本机浏览器里，不上传
-const M = { exact: true, avatar: null, screen: null, body: null, street: null, footage: null, talk: null, mascot: await loadImage(me.mascot) }, names = {};
+const M = { exact: true, avatar: null, screen: null, body: null, street: null, footage: null, talk: null, cut: null, mascot: await loadImage(me.mascot) }, names = {};
 let audio = null, audioEl = null, ownAudio = false, barWas = null;
 /** 片单自带的配音（film.voice，只认 content/ 下的文件）。用户自己选了声音就不动；片单没带就清掉上一份自带的 */
 async function useVoice() {
@@ -74,7 +74,7 @@ const loadVideo = (url) => new Promise((done, fail) => {
   v.onerror = () => fail(new Error("视频打不开，请换成 H.264 的 MP4"));
   v.src = url;
 });
-const defaults = Promise.all([loadFonts(), loadVideo("content/demo/avatar.mp4").then((v) => (M.avatar = v)), needImage("content/demo/street.jpg").then((v) => (M.street = v)), loadVideo("content/demo/street.mp4").then((v) => (M.footage = v))]);
+const defaults = Promise.all([loadFonts(), loadVideo("content/demo/avatar.mp4").then((v) => (M.avatar = v)), loadVideo("content/demo/avatar-cut.webm").then((v) => (M.cut = v)).catch(() => {}), loadVideo("content/demo/screen.mp4").then((v) => (M.screen = v)).catch(() => {}), needImage("content/demo/street.jpg").then((v) => (M.street = v)), loadVideo("content/demo/street.mp4").then((v) => (M.footage = v))]);
 /** 这一刻在场的段落（换场时前后两段都算）用到的立体片段，拨到对应的那一格 */
 async function seekClips(s) {
   for (const x of film.scenes) MOVE[x.move]?.warm?.();
@@ -123,7 +123,7 @@ async function paint(at) {
     // 有些画面效果自己会改时间（抽帧、卡顿），片子的时间要跟着走
     const s = look ? Math.max(0, Math.min(length() - .01, LOOKS[look].tm ? at : Era.time(look, at))) : at, mine = film.me === false ? null : me;
     kit.media = M;
-    await Promise.all([seekClips(s), ...["avatar", "screen", "body", "talk"].map((n) => M[n] && seekVideo(M[n], s % (M[n].duration || 1)))]);
+    await Promise.all([seekClips(s), ...["avatar", "screen", "body", "talk", "cut"].map((n) => M[n] && seekVideo(M[n], s % (M[n].duration || 1)))]);
     drawFilm(kit, skinOf(film.skin, mine && meColors(mine)), film, s, mine);
     src = filmCanvas;
   } else {
@@ -206,7 +206,7 @@ function filePick(slot, name, accept, note) {
       } else {
         M[slot] = await (f.type.startsWith("video") ? loadVideo(url) : needImage(url));
         names[slot] = f.name;
-        if (slot === "screen" || slot === "avatar") kit.store.clear();
+        if (slot === "talk" || slot === "avatar") M.cut = null; if (slot === "screen" || slot === "avatar") kit.store.clear();
         t = Math.min(t, length() - .01);
       }
       show();
@@ -316,7 +316,7 @@ function lookBox() {
 }
 const assetBox = () => box("素材", h("div", { class: "code" }, "文件只在本机浏览器里读，不上传"),
   mode === "film"
-    ? [filePick("screen", "录屏", "video/*,image/*", "不选就用示范界面"), filePick("talk", "口播人像", "video/*,image/*", "人像竖框和满屏口播用，不选就用头像"), filePick("avatar", "头像", "video/*,image/*", "不选就用示范人物（AI 虚构）"), filePick("body", "透明人像", "video/webm,image/png,image/webp", "抠好像的 PNG 或 WebM，替换剪影")]
+    ? [filePick("screen", "录屏", "video/*,image/*", "不选就用库里“视频风格”那一页的滚动录屏"), filePick("talk", "口播人像", "video/*,image/*", "人像竖框和满屏口播用，不选就用头像"), filePick("avatar", "头像", "video/*,image/*", "不选就用示范人物（AI 虚构）"), filePick("body", "透明人像", "video/webm,image/png,image/webp", "抠好像的 PNG 或 WebM，替换剪影")]
     : filePick("footage", "视频", "video/*", "不选就用示范素材"),
   filePick("audio", "声音", "audio/*,video/*", "口播或配乐，从头对齐"));
 /** 片单体检的结果，片单一改就重算；点一条跳到那一段 */

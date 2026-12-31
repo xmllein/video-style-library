@@ -85,5 +85,17 @@
 "loop-cards": {"shots": ["rv-loop-card-cluster", "quad-split-parallel-scenes"], "talk": ["media-pop-in", "parallel-items-with-host"], "acts": ["弹性入场", "视差", "故障效果"]},
 "scribble-dice": {"shots": ["drone-dive-landing"], "talk": ["rv-scribble-then-dice", "scribble-annotation"], "acts": ["插入镜头", "弹性入场"]},
 "lib-tour": {"shots": ["rv-lib-wall-tour", "deck-deal-flyin", "multiplane"], "talk": ["rv-host-between-walls"], "acts": ["视差"]},
-"term-list": {"shots": ["list-reveal", "title-demote-to-label"], "talk": ["info-term-card", "line-by-line-slide"], "acts": []}
+"term-list": {"shots": ["list-reveal", "title-demote-to-label"], "talk": ["info-term-card", "line-by-line-slide"], "acts": []},
+"fav-swarm": {"shots": ["rv-fav-cards", "deck-deal-flyin"], "talk": ["keyword-pop-highlight"], "acts": []},
+"fav-pile": {"shots": ["rv-fav-cards", "deck-deal-flyin"], "talk": ["rv-host-between-walls"], "acts": []},
+"core-title": {"shots": ["rv-lower-third-core", "rv-lib-wall-tour"], "talk": ["rv-host-between-walls", "keyword-pop-highlight"], "acts": []},
+"like-save": {"shots": [], "talk": ["rv-like-save-nudge"], "acts": []},
+"short-path": {"shots": [], "talk": ["rv-path-straighten"], "acts": []},
+"iso-frame": {"shots": ["rv-iso-frame-build", "wireframe-draw-on"], "talk": ["info-card-assemble"], "acts": []},
+"day-shortcut": {"shots": ["rv-slow-bar-shortcut"], "talk": ["info-card-assemble"], "acts": []},
+"feed-tracks": {"shots": ["rv-feed-then-two-tracks", "deck-deal-flyin"], "talk": ["info-card-assemble"], "acts": []},
+"pic-columns": {"shots": ["rv-thumbs-beside-host", "rv-fav-cards"], "talk": ["rv-host-between-walls"], "acts": []},
+"tone-swatch": {"shots": ["rv-tone-swatch"], "talk": ["info-card-assemble"], "acts": []},
+"pic-grid": {"shots": ["rv-feed-then-two-tracks", "deck-deal-flyin"], "talk": [], "acts": []},
+"side-loops": {"shots": ["rv-loop-card-cluster", "quad-split-parallel-scenes"], "talk": ["media-pop-in", "parallel-items-with-host"], "acts": ["弹性入场", "视差", "故障效果"]}
 }
