@@ -130,6 +130,15 @@
 - 放在看板里的：`prompt-copy`（示范卡旁边点“复制提示词”）、`reskin`（同一副骨架轮流换皮肤，`skins` 每项写“名字|底色|条色|点缀|线色|字色”）、`twin-up`（两张页面卡并排各升一个箭头）。`number-burst` 写 `back: 1` 会把录屏压暗垫在数字后面。
 - `style-breed`（几张风格卡两两连线生出新卡）、`doc-cross`（文档滑进来被打叉，`at` 写第几秒滑入）。`quote-card` 写 `paper: 1` 换成米色纸。
 - `config-pop`（推近到按钮、底下弹出一段配置）接 `paste-agent`（配置小牌飞进 AI 侧栏）；`stamp-mine`（新风格卡盖上自己的配色和形象，卡里刷出来的是口播人像）。
+- `scribble-dice`、`stairs` 也能写 `clip`（`content/stills/` 下的 jpg），在满屏版式下把实景垫在最底、压暗。现有六张：house、room、cinema、painter、desk、empty。
+- `reskin` 的皮肤可以写成 `名字|previews/xxx.jpg`，刷上去的就是那张真实画面。
+- `side-chat` 的 `card: {pic, name, sub}` 会让左边录屏推近并浮出一张示范卡，侧栏结尾带同一张缩略图。
+- `year-rail`（年份一路滚，底下的时间轴跟着走）：讲“多少年历史”时用，`from`、`to` 写起止年份，`sum` 是停住时弹的总结，`back: 1` 用录屏垫底。
+- `pic-float`（几张小图飘到人两边）：一两秒的口播过渡，配“口播＋满屏叠加”版式。
+- `screen-notes`（录屏一路往下滚，角上的小牌跟着话换）：长段录屏讲解用，配“角落头像”版式；`notes` 一句话一枚小牌，`zoom: [2, 4]` 表示第 3、4 枚期间镜头推近。
+- `person-to-corner` 的 `at` 是第几秒开始缩（默认 0.8）。
+- `side-chat`（录屏旁边滑出 AI 侧栏一问一答）：配“满屏”版式；`ask` 是自己的话，`lines` 是回答，`stamp` 是结论牌（留空就不出）；`wait` 写几秒就先让录屏满屏滚几秒，这几秒里 `title` 挂在顶上。
+- `peel-skin` 的 `ui: 1` 把外皮换成一张带渐变色的界面卡。
 - `inspo-pop`（封面卡带光弹出，再框出攒下的卡）：交代“想法从哪儿来”时用，`pic` 写封面图，`title` 两行字，`tag` 出处小牌，`pill` 是后半段三张白模卡顶上的说明牌。不要放别人的真封面和人脸。
 - `wire-to-real`、`real-stickers` 的 `clip` 除了视频，也可以写 `content/stills/` 下的 jpg 静图，靠慢推动起来；再写 `clip2` 和 `at2`（第几秒）会在中途化到第二张。现有四张：house、room、cinema、painter。
 - 要把东西垫到人身后，得有抠好的人像：`content/demo/avatar-cut.webm` 是示范人物的透明底版本，用 `python tools/cutout.py 原视频 输出.webm` 生成。`core-title` 有它就把墙画在人身后，没有就在人周围留空。
