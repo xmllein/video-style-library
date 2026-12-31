@@ -24,7 +24,7 @@ export const LAYOUT = Object.fromEntries(LAYOUTS.map((l) => [l.slug, l]));
 /** 满屏口播缩到中间时占的框，q 从 0 到 1 */
 export const faceBox = (k, q = 0) => { const z = lerp(1, k.port ? .7 : .62, q), w = k.W * z, h = k.H * z; return { x: (k.W - w) / 2, y: (k.H - h) / 2 - q * k.H * .02, w, h }; };
 /** 一段画面里各块的位置，换场“画框收放”用它知道该往哪个框里收、从哪个框里放 */
-export const rectsOf = (k, x) => { const L = LAYOUT[x?.layout]; if (!L || x.layout === "full") return {}; const P = L.at(room(k), k); return { face: P.face, board: P.board, screen: P.screen, talk: P.talk }; };
+export const rectsOf = (k, x) => { const L = LAYOUT[x?.layout]; if (!L || x.layout === "full") return {}; const P = L.at(room(k), k); return { face: P.face, board: P.board, screen: P.screen, talk: P.talk, head: P.head }; };
 export const usesMove = (slug) => !LAYOUT[slug || "full"]?.at({ x: 0, y: 0, w: 100, h: 100 }, { W: 100, H: 100 }).noBoard;
 /** 版式的可用区域：给顶栏和字幕让位 */
 const room = (k) => { const x = k.port ? 56 : 50, y = (k.port ? 190 : 50) + (k.head || 0), b = k.cap ? (k.port ? 440 : 158) : k.port ? 180 : 50; return { x, y, w: k.W - x * 2, h: k.H - y - b }; };

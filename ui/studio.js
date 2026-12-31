@@ -12,6 +12,7 @@ import { parseAdts, writeMp4 } from "../engine/mp4.js";
 import { $, h, toast, select, download, loadImage, confirmBox } from "./dom.js";
 import { loadMe, loadSkins, loadFilm, keepFilm, readJson, toLibrary, HOSTED } from "./store.js";
 import { knowBox, openAll, lint } from "./know.js";
+import { drawCover, COVER_PIC } from "./cover.js";
 
 const Q = new URLSearchParams(location.search);
 const [atlas, me, mySkins] = await Promise.all([Promise.all(["atlas", "machine"].map((n) => readJson(`data/${n}.json`))).then((v) => v.flat().filter(Boolean)), loadMe(), loadSkins()]);
@@ -138,6 +139,9 @@ async function paint(at) {
 }
 /** 画第 at 秒。正在画的时候又来新的，只留最后一个 */
 let want = null, drawing = false;
+/** 封面的预览画布和底图。本机选的图放 coverOwn，只在这次打开里有效 */
+const coverEl = h("canvas", { class: "cover" });
+let coverOwn = null, coverBg = null, coverKey = "";
 async function show(at = t) {
   want = at;
   if (drawing) return;
@@ -182,7 +186,7 @@ playBtn.onclick = async () => {
 const say = (text) => { const el = $("#say"); if (el) el.textContent = text; };
 const keep = () => keepFilm(film);
 /** 片单改了：存浏览器，重画当前这一格 */
-const touch = () => { keep(); checkup(); show(Math.min(t, length() - .01)); };
+const touch = () => { keep(); checkup(); show(Math.min(t, length() - .01)).then(() => mode === "film" && showCover()); };
 const field = (name, control) => h("label", { class: "f" }, h("span", {}, name), control);
 const button = (label, onclick, attrs = {}) => h("button", { class: "btn", ...attrs, onclick }, label);
 const input = (attrs) => h("input", { type: "text", ...attrs });
@@ -267,7 +271,7 @@ function sceneBox(s, i) {
     ["head-bar", "title-board"].includes(s.layout) && field("标题条", input({ value: s.head || "", placeholder: "这一段讲什么", oninput: (e) => { s.head = e.target.value; touch(); } })),
     s.layout === "talk-cards" && field("浮卡", lines((s.cards || []).join("\n"), { rows: 3, placeholder: "一行一张，最多 6 张" }, (rows) => { s.cards = rows; touch(); })),
     usesMove(s.layout) ? Object.keys(s.data).map((k) => dataField(s.data, k)) : h("div", { class: "code" }, "这种版式不显示动作"),
-    field("字幕", lines((s.captions || (s.caption ? [s.caption] : [])).join("\n"), { rows: 1, placeholder: "一行一句，按字数分配时间" }, (rows) => { delete s.caption; if (rows.length) s.captions = rows; else delete s.captions; touch(); })),
+    field("字幕", lines((s.captions || (s.caption ? [s.caption] : [])).join("\n"), { rows: 1, placeholder: "一行一句，按字数分配时间" }, (rows) => { delete s.caption; delete s.capAt; if (rows.length) s.captions = rows; else delete s.captions; touch(); })),
     field("秒数", h("input", { type: "number", min: .8, step: .1, value: sceneLength(s), oninput: (e) => { if (+e.target.value >= .8) { s.dur = +e.target.value; touch(); } } })),
     field("章节", input({ value: s.part || "", placeholder: "相同的算一章，用在顶部进度条", oninput: (e) => { const v = e.target.value.trim(); if (v) s.part = v; else delete s.part; touch(); } })),
     i > 0 && field("换场", select({ value: s.trans || "skin-wipe", options: TRANS_OPTIONS, onchange: (v) => { s.trans = v; redo(); } })),
@@ -298,7 +302,7 @@ async function readFilmFile(file) {
   }
 }
 
-// ───── 右边的四块：外观、素材、片单、导出
+// ───── 右边的五块：外观、封面、素材、片单、导出
 const box = (title, ...kids) => h("section", { class: "box" }, h("h2", {}, title), kids);
 function lookBox() {
   const isFilm = mode === "film";
@@ -313,6 +317,44 @@ function lookBox() {
     isFilm && field("片名", input({ value: film.title || "", placeholder: "用作文件名", oninput: (e) => { film.title = e.target.value; keep(); } })),
     field("画幅", select({ value: film.ratio, options: [["16:9", "横 16:9"], ["9:16", "竖 9:16"], ["1:1", "方 1:1"], ["4:5", "竖 4:5"]], onchange: (v) => { film.ratio = v; touch(); } })),
     isFilm && field("我的指纹", fingerprint));
+}
+// ───── 封面：片单里的 cover。底图写 content/ 下的一张图，或 frame:秒数（拿片子那一秒的画面）；本机选的图只留在这次打开里
+async function coverImage() {
+  const pic = film.cover?.pic || "", key = [pic, film.ratio, film.skin, px].join("|");
+  if (coverOwn) return coverOwn;
+  if (key === coverKey) return coverBg;
+  if (pic.startsWith("frame:")) {
+    if (playing || busy || drawing) return coverBg;
+    drawing = true;
+    try { kit.mute = true; /* 封面底图不带字幕 */ await paint(Math.max(0, Math.min(length() - .01, parseFloat(pic.slice(6)) || 0))); coverBg = h("canvas", { width: view.width, height: view.height }); coverBg.getContext("2d").drawImage(view, 0, 0); kit.mute = false; await paint(t); }
+    finally { kit.mute = false; drawing = false; }
+  } else coverBg = COVER_PIC.test(pic) ? await loadImage(pic) : null;
+  coverKey = key;
+  return coverBg;
+}
+async function showCover() {
+  if (!film.cover) return;
+  const bg = await coverImage().catch(() => null), [W, H] = sizes(), mine = film.me === false ? null : me;
+  coverEl.width = W; coverEl.height = H;
+  drawCover(coverEl.getContext("2d"), W, H, film.cover, bg, skinOf(film.skin, mine && meColors(mine)).col("accent"));
+}
+function coverBox() {
+  const cv = film.cover, set = (k, v) => { if (v) cv[k] = v; else delete cv[k]; keep(); showCover(); };
+  if (!cv) return box("封面", h("div", { class: "code" }, "发到平台上用的那张图：一张底图，压上大字"), button("加封面", () => { film.cover = { pic: `frame:${t.toFixed(1)}`, title: film.title || "" }; keep(); form(); }));
+  const pickOwn = async (e) => { const f = e.target.files[0]; if (!f) return; coverOwn = await loadImage(URL.createObjectURL(f)); if (!coverOwn) return toast("图片打不开"); names.cover = f.name; form(); };
+  const title = h("textarea", { rows: 2, placeholder: "一行一句，最多三行；*两个星号中间* 是重点色", oninput: (e) => set("title", e.target.value.split("\n").map((v) => v.trim()).filter(Boolean).join("\n")) }); title.value = cv.title || "";
+  showCover();
+  return box("封面", coverEl,
+    field("大字", title),
+    field("小字", input({ value: cv.sub || "", placeholder: "可不填", oninput: (e) => set("sub", e.target.value.trim()) })),
+    field("角标", input({ value: cv.tag || "", placeholder: "左上角的小牌，可不填", oninput: (e) => set("tag", e.target.value.trim()) })),
+    field("底图", h("div", {}, input({ value: cv.pic || "", placeholder: "content/covers/名字.jpg 或 frame:秒数", oninput: (e) => { coverOwn = null; delete names.cover; set("pic", e.target.value.trim()); } }), h("div", { class: "code" }, names.cover ? `正在用本机的 ${names.cover}，只在这次打开里有效` : "写库里的图，或 frame:12.5 拿片子第 12.5 秒的画面"))),
+    field("取景", h("input", { type: "range", min: 0, max: 1, step: .05, value: cv.focus ?? .5, "aria-label": "底图横向取景", oninput: (e) => { cv.focus = +e.target.value; keep(); showCover(); } })),
+    h("div", { class: "acts" },
+      button("用当前画面", () => { coverOwn = null; delete names.cover; cv.pic = `frame:${t.toFixed(1)}`; keep(); form(); }),
+      h("label", { class: "btn" }, "选本机图片", h("input", { type: "file", accept: "image/*", hidden: true, onchange: pickOwn })),
+      button("下载封面", async () => { await showCover(); coverEl.toBlob((b) => download(b, `${film.title || "片子"}-封面.png`), "image/png"); }),
+      button("去掉封面", () => { delete film.cover; coverOwn = null; delete names.cover; keep(); form(); })));
 }
 const assetBox = () => box("素材", h("div", { class: "code" }, "文件只在本机浏览器里读，不上传"),
   mode === "film"
@@ -351,7 +393,7 @@ const exportBox = () => box("导出",
 function form() {
   $("#mode").replaceChildren(...[["film", "动作片单"], ["video", "整段视频换年代"]].map(([k, name]) => h("button", { "aria-selected": String(k === mode), onclick: () => { stop(); mode = k; t = 0; form(); show(); } }, name)));
   sceneEls = [];
-  $("#side").replaceChildren(...[lookBox(), assetBox(), mode === "film" && scenesBox(), exportBox()].filter(Boolean));
+  $("#side").replaceChildren(...[lookBox(), mode === "film" && coverBox(), assetBox(), mode === "film" && scenesBox(), exportBox()].filter(Boolean));
   checkup();
   label();
 }
